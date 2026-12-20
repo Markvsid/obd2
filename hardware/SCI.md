@@ -14,8 +14,8 @@ In this implementation (matching the integration brief):
 | **9** | `SCI9` | `P9_PASS` (`K2201.NC1`) | Engine/Trans **ECU Rx** | **VCI TX** — open-drain low-side sink (`SCI_TX_BUS`) |
 | **12** | `SCI12` | `P12_PASS` (`K2202.NC1`) | Engine/Trans **ECU Rx** | **VCI TX** — open-drain low-side sink (`SCI_TX_BUS`) |
 | **14** | `SCI14` | `P14_PASS` (`K2203.NC1`) | Engine/Trans **ECU Rx** | **VCI TX** — open-drain low-side sink (`SCI_TX_BUS`) |
-| **7** | `SCI7` *(via `K667` last contact)* | *(none — `K667` feeds `PROG7`)* | Engine/Trans **ECU Tx** | **VCI RX** — `LM393DR` comparator (`SCI_RX_BUS`) |
-| **15** | `SCI15` | `P15_PASS` (`K2204.NC1` → `K905`) | Engine/Trans **ECU Tx** / J2534 `SHORT_TO_GROUND` | **VCI RX** — `LM393DR` comparator (`SCI_RX_BUS`) |
+| **7** | `SCI7` *(via `K667` last contact)* | *(K667 NC is open)* | Engine/Trans **ECU Tx** | **VCI RX** — `TLV9022DR` comparator (`SCI_RX_BUS`) |
+| **15** | `SCI15` | `P15_PASS` (`K2204.NC1` → `K905`) | Engine/Trans **ECU Tx** / J2534 `SHORT_TO_GROUND` | **VCI RX** — `TLV9022DR` comparator (`SCI_RX_BUS`) |
 
 ---
 
@@ -30,12 +30,14 @@ In this implementation (matching the integration brief):
 ### RX Comparator (`SCI_RX_BUS` ← OBD 7/15 → MCU `SCI_RX`)
 - `R2220` (100 kΩ to `+5V`) holds the internal `SCI_RX_BUS` node idle HIGH whenever relays are open.
 - **Divider & clamp:** `R2221` (47 kΩ) / `R2222` (22 kΩ) ratio `0.3188`, `C2210` (100 pF filter), `D2202` (`BAT54S` clamp to `GND` / `+3V3`).
-- **Threshold:** `U2209` (`LM393DR`, unit 2 tied safe: `IN2+=GND`, `IN2-=+3V3`, `OUT2=NC`). `R2223` (24 kΩ) / `R2224` (7.5 kΩ) gives `V_REF = 0.786 V` → **`V_TH ≈ 2.46 V`** at the bus (compatible with both 5 V and 12 V SCI levels). `R2226` (470 kΩ) feedback adds `~0.32 V` bus hysteresis. `R2225` (10 kΩ PU to `+3V3`) + `R2227` (33 Ω series) → `SCI_RX`.
-- **Switchable RX pull-up (OFF by default):** `K2209` (`G6K-2F-Y-DC5`) selects `+5V` (NC default) or `VBAT_PROT` (NO) onto `SCI_PU_RAIL`. `U2207` (`SN74LVC1G08DBVR`) gates `SCI_PU_EN = EXP_PU_EN & SCI_ALLOW`. `Q2204` (`2N7002`) → `Q2203` (`BSS84`, −50 V P-FET with `D2207` `BZX84C10` 10 V `V_GS` clamp) → `D2203` (`BAT46W` 100 V reverse-block preventing 20 V backfeed into `+5V`) → `R2231` (1 kΩ, 0805) → `SCI_RX_BUS`. **Keep `EXP_PU_EN = 0` when pin 15 grounding is active.**
+- **Threshold:** `U2209` (`TLV9022DR`, unit 2 monitors the Q2200 shunt). `R2223` (24 kΩ) / `R2224` (7.5 kΩ) gives `V_REF = 0.786 V` → **`V_TH ≈ 2.46 V`** at the bus (compatible with both 5 V and 12 V SCI levels). `R2226` (470 kΩ) feedback adds `~0.32 V` bus hysteresis. `R2225` (10 kΩ PU to `+3V3`) + `R2227` (33 Ω series) → `SCI_RX`.
+- **Switchable RX pull-up (OFF by default):** `K2209` (`G6K-2F-Y-DC5`) selects `+5V` (NC default) or `LEG_12V` (NO) onto `SCI_PU_RAIL`. `U2207` (`SN74LVC1G08DBVR`) gates `SCI_PU_EN = EXP_PU_EN & SCI_ALLOW`. `Q2204` (`2N7002`) → `Q2203` (`BSS84`, −50 V P-FET with `D2207` `BZX84C10` 10 V `V_GS` clamp) → `D2203` (`BAT46W` 100 V reverse-block preventing 20 V backfeed into `+5V`) → `R2231` (1 kΩ, 0805) → `SCI_RX_BUS`. **Keep `EXP_PU_EN = 0` when pin 15 grounding is active.**
 
 ---
 
 ## 3. Hardware Interlocks & Pin 15 Grounding Isolation
+
+U2209B compares R2508 (10 Ω) against 201 mV. An overload clears U2510 via U2901. U2511 requires SCI_OK and SCI_ALLOW for transmission. Read PA10 and cycle SCI_ALLOW only after clearing the fault.
 
 ### Active-HIGH Inhibit Chain
 - `U2204` (`SN74LVC1G32DBVR`): `SCI_INHIBIT = SCI_BLOCK | ROUTE_OFF` (local backup 100 kΩ PDs `R2211`/`R2212`).
@@ -78,7 +80,7 @@ All Port 0 bits (`P00–P07`) and `P10` have **10 kΩ pull-downs (`R2201–R2209
 | `P04` | 8 | `EXP_TX14_SEL` | Out | Select `SCI14` on `SCI_TX_BUS` (`K2203` + `K2206` + `K2208`) |
 | `P05` | 9 | `EXP_RX7_SEL` | Out | Select `SCI7` on `SCI_RX_BUS` (`K2205`) |
 | `P06` | 10 | `EXP_RX15_SEL` | Out | Select `SCI15` on `SCI_RX_BUS` (`K2204`; breaks `P15_PASS`) |
-| `P07` | 11 | `EXP_PU_SEL` | Out | RX pull-up rail (`0` = `+5V`, `1` = `VBAT_PROT` via `K2209`) |
+| `P07` | 11 | `EXP_PU_SEL` | Out | RX pull-up rail (`0` = `+5V`, `1` = `LEG_12V` via `K2209`) |
 | `P10` | 13 | `EXP_PU_EN` | Out | Enable switchable RX pull-up (gated by `SCI_ALLOW`) |
 | `P11` | 14 | `PROG_ARM` | In | Monitor programming permission |
 | `P12` | 15 | `ROUTE_OFF` | In | Monitor active-HIGH routing inhibit |

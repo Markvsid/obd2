@@ -10,7 +10,7 @@ The two JST GH connectors are prototype service connections. Validate impedance,
 
 ## Startup and management
 
-Keep PF1 high while switching the [RMII multiplexers](https://www.ti.com/lit/ds/symlink/sn74cbtlv3257.pdf). PF0 low selects U105, high selects the switch. Verify reset and clocks before taking PF1 low. U105 retains STM32 hardware MDIO. PF2–PF6 serve switch SPI4 select, IRQ, MDC, MDIO and reset. PF7–PF10 serve U1800 MDC, MDIO, reset and interrupt. Firmware must implement the GPIO management links.
+R1691 holds reset low. Establish valid rails and clock before driving PF6 high. R1901 defaults the RMII path to disconnected and R1905 is DNP. Keep PF1 high while switching the [RMII multiplexers](https://www.ti.com/lit/ds/symlink/sn74cbtlv3257.pdf). PF0 low selects U105, high selects the switch. Verify reset and clocks before taking PF1 low. U105 retains STM32 hardware MDIO. PF2, PA9, PF4, PF5 and PF6 serve switch SPI4 select, IRQ, MDC, MDIO and reset. PF7–PF10 serve U1800 MDC, MDIO, reset and interrupt. Firmware must implement the GPIO management links.
 
 U1600 port 2 is intended to drive a 50 MHz clock on pin 53. Its TXD0, TXD1 and TX_EN reach the MAC receive inputs. Its RXD0, RXD1 and RX_DV receive the MAC outputs. The [Microchip brief](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/ProductBrief/LAN9372-3-4-Product-Brief-00003905.pdf#page=15) defines the pin assignments in Table 3-3 and clock direction in Table 3-4. The symbol follows the manufacturer table where secondary CAD disagreed. VSS is 96, exposed pad 129 goes to ground, pin 122 is 1.1 V and 104/105 are MDIO/MDC. Add the thermal via field to the ZMX-128 footprint at layout. Check paste and via treatment against figure 4-3.
 

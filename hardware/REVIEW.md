@@ -1,14 +1,16 @@
 # Universal OBD-II USB VCI • v3 schematic review
 
-**Engineering draft. Hold fabrication, vehicle connection and ECU programming.** Open [VCI.kicad_pro](VCI.kicad_pro) and [VCI.kicad_sch](VCI.kicad_sch). The [20-page plot](VCI.pdf) includes the optional off-board cable. The [grouped BOM](BOM.csv) is for design review. Component values and generic packages still require orderable part numbers and qualification.
+**Engineering draft. Hold fabrication, vehicle connection and ECU programming.** Open [VCI.kicad_pro](VCI.kicad_pro) and [VCI.kicad_sch](VCI.kicad_sch). The [23-page plot](VCI.pdf) includes the optional off-board cable. The [grouped BOM](BOM.csv) is for design review. Component values and generic packages still require orderable part numbers and qualification.
+
+See the [electrical audit and component ledger](AUDIT.md) and [J600 cable specification](HARNESS.md).
 
 ## Verification record
 
-Run `python3 hardware/check.py` from the repository root with KiCad 10 installed. Outside macOS, put kicad-cli on PATH and set KICAD10_FOOTPRINT_DIR to the footprint library root. The script uses the standard Python library. KiCad exported 1,263 components including cable hardware and 1,273 nets. Integrated ERC returned zero errors and warnings with no added exclusions.
+Run `python3 hardware/check.py` from the repository root with KiCad 10 installed. Outside macOS, put kicad-cli on PATH and set KICAD10_FOOTPRINT_DIR to the footprint library root. The script uses the standard Python library. KiCad exported 1,347 components including cable hardware and 1,307 nets. Integrated ERC returned zero errors and warnings with no added exclusions.
 
 The script checks physical pin numbers on selected devices, power and isolation nets, I²C addresses, the USB link, RMII selection, switch power and data paths, CAN, relay interlocks, voltage monitors, programming and DoIP. It checks numbered pads against assigned board footprints. Matching numbers cannot prove the land geometry or silicon pin functions.
 
-The contact model enumerates 8,192 settled combinations for the conventional output chain, flash transfer and pin 15 paths plus 128 SCI transmit combinations. The pulse logic model checks 256 input combinations. These models omit analog switching dynamics, stuck contacts, EMI, firmware timing, partial power and single-component failures. See [the requirements](../Universal_OBDII_USB_VCI_Hardware_Requirements_v3.md) §22 for the outstanding physical validation.
+The contact model enumerates 8,192 settled combinations for the conventional output chain, flash transfer and pin 15 paths plus 128 SCI transmit combinations. The pulse logic model checks 512 input combinations and the J1850 selector model checks eight combinations. These models omit analog switching dynamics, stuck contacts, EMI, firmware timing, partial power and single-component failures. See [the requirements](../Universal_OBDII_USB_VCI_Hardware_Requirements_v3.md) §22 for the outstanding physical validation.
 
 ## Requirements and remaining work
 
