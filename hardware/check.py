@@ -1,0 +1,266 @@
+"""Run with Python 3 from any directory. Uses KiCad 10 CLI and its XML netlist."""
+from pathlib import Path
+import shutil,subprocess,tempfile,xml.etree.ElementTree as ET
+from collections import Counter
+here=Path(__file__).resolve().parent
+cli=shutil.which('kicad-cli') or '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+with tempfile.TemporaryDirectory() as tmp:
+    xml=Path(tmp)/'VCI.xml'
+    subprocess.run([cli,'sch','export','netlist','--format','kicadxml','-o',xml,here/'VCI.kicad_sch'],check=True)
+    root=ET.parse(xml)
+    report=Path(tmp)/'erc.rpt'
+    subprocess.run([cli,'sch','erc','-o',report,here/'VCI.kicad_sch'],check=True)
+    erc=report.read_text()
+parts=root.findall('components/comp')
+nets={n.get('name'):{(v.get('ref'),int(v.get('pin')) if v.get('pin').isdigit() else v.get('pin')) for v in n} for n in root.findall('nets/net')}
+pins={p:name for name,group in nets.items() for p in group}
+issues=[]
+def expect(ref,pin,net):
+    if pins.get((ref,pin))!=net:
+        issues.append(f'{ref}.{pin} expected {net}, found {pins.get((ref,pin))}')
+print(len(parts),'parts,',len(nets),'nets')
+for ref,count in Counter(c.get('ref') for c in parts).items():
+    if count!=1:issues.append('Duplicate '+ref)
+for i,sig in enumerate(['OBD'+str(p) for p in range(1,17) if p not in (4,5)]+['AUX_RAW','VPROG']):
+    n=1000+3*i
+    expect(f'R{n}',1,sig)
+    link=pins.get((f'R{n}',2))
+    if nets.get(link)!={(f'R{n}',2),(f'R{n+1}',1)}:issues.append('Divider midpoint '+sig)
+    for ref,p in [(f'R{n+1}',2),(f'R{n+2}',1),(f'D{1000+i}',3),(f'C{1000+i}',1),(f'U{1000+i//4}',4+i%4)]:
+        expect(ref,p,'MON_'+sig)
+    for ref,p in [(f'R{n+2}',2),(f'C{1000+i}',2),(f'D{1000+i}',1)]:expect(ref,p,'GND')
+    expect(f'D{1000+i}',2,'+3V3')
+for i,addr in enumerate(['GND','+3V3','I2C_SDA','I2C_SCL']):
+    for pin,net in [(1,addr),(3,'GND'),(8,'+3V3'),(9,'I2C_SDA'),(10,'I2C_SCL')]:expect(f'U{1000+i}',pin,net)
+for i in range(1,17):expect('J600',i,'OBD'+str(i))
+for pin in [4,5]:
+    expect('R60'+str(pin),1,'OBD'+str(pin))
+    expect('R60'+str(pin),2,'GND')
+for i,net in enumerate(['INH','TXD','RXD','ERR','STB','EN','WAKE','RTH','RTL','VCC','CANH','CANL','GND','BAT'],1):
+    node=root.find(f"nets/net/node[@ref='U535'][@pin='{i}']")
+    if node is None or net not in node.get('pinfunction',''):issues.append('TJA1055 pin '+str(i))
+for ref in ['U401','U402','U426','U436','U450']:
+    for i,n in enumerate('TXD GND VCC RXD VIO CANL CANH STB'.split(),1):
+        node=root.find(f"nets/net/node[@ref='{ref}'][@pin='{i}']")
+        if node is None or n not in node.get('pinfunction',''):issues.append(ref+' pin '+str(i))
+    for i,n in [(2,'GND'),(3,'+5V'),(5,'+3V3')]:expect(ref,i,n)
+for i,ref in enumerate(['U700','U701','U702','U703','U109']):
+    for bit,pin in enumerate([21,2,3]):expect(ref,pin,'+3V3' if i&(1<<bit) else 'GND')
+for ref,key in [('U1101','SW'),('U1102','FT'),('U425','CAN3'),('U435','CAN4')]:
+    for pin,n in [(4,key+'_INT'),(13,key+'_CS'),(10,'SPI_SCK'),(11,'SPI_MOSI'),(12,'SPI_MISO'),(7,'GND'),(15,'GND'),(14,'+3V3')]:expect(ref,pin,n)
+    for pin,k in [(1,'_TX'),(2,'_RX')]:
+        net=pins.get((ref,pin),'')
+        if not net.endswith(key+k+('D' if ref in ['U425','U435'] else '')) or len(nets.get(net,[]))<2:issues.append(ref+k)
+for ref in [p.get('ref') for p in parts if p.findtext('value')=='G6K-2F-Y-DC5']:
+    for i,n in enumerate(['COIL+','NC1','COM1','NO1','NO2','COM2','NC2','COIL-'],1):
+        node=root.find(f"nets/net/node[@ref='{ref}'][@pin='{i}']")
+        if node is None or n not in node.get('pinfunction',''):issues.append(ref+' pin '+str(i))
+for ref,p in [('K666',15),('K669',12),('K670',13)]:expect(ref,2,('SCI' if p!=13 else 'PROG')+str(p))
+for p in [2,4,7,10]:expect('U103',p,'USB_GND_ISO')
+for p in [11,15,16,17,19]:expect('U103',p,'GND')
+for pin,n in [(1,'USB_VBUS_ISO'),(20,'+5V')]:expect('U103',pin,n)
+for pin,n in [(56,'LINK_IRQ_N'),(57,'LINK_BOOT'),(87,'SW_CS'),(88,'SW_INT'),(89,'FT_CS'),(90,'FT_INT'),(92,'ARM_REQ'),(114,'CAN1_RX'),(115,'CAN1_TX')]:expect('U101',pin,n)
+for ref,i in [('U810',5),('U901',6)]:
+    for bit,pin in enumerate([21,2,3]):expect(ref,pin,'+3V3' if i&(1<<bit) else 'GND')
+for ref,a1,a0 in [('U806','GND','GND'),('U807','GND','+3V3'),('U808','GND','I2C_SDA'),('U920','+3V3','GND'),('U921','+3V3','+3V3')]:
+    expect(ref,1,a1)
+    expect(ref,2,a0)
+for ref,seq in {
+    'F801':['OBD16','OBD_FUSED'],'F802':['AUX_RAW','AUX_FUSED'],
+    'R803':['OBD_SNS','VBAT_PROT'],'R815':['AUX_SNS','VBAT_PROT'],
+    'R837':['VBAT_PROT','VBAT_SW'],'L801':['SW_5V','+5V'],'L802':['SW_3V3','+3V3'],
+    'R937':['GND15_SENSE','OBD5'],'R929':['VPROG_RAW','VPROG_SHUNT'],
+    'R901':['PROG_ARM','GND']}.items():
+    for pin,net in enumerate(seq,1):expect(ref,pin,net)
+for i,key in enumerate(['OBD','AUX']):
+    for j in range(2):
+        for pin,n in enumerate(['MID','MID','MID',['HG_R','DGATE'][j],['FUSED','SNS'][j]],1):
+            expect(f'Q{801+i*2+j}',pin,key+'_'+n)
+for pin in (15,26):expect('U102',pin,'/Digital core/USB_VDD18')
+expect('U102',29,'/Digital core/USB_VDDA18')
+# The selector uses seven series NC paths. K905 is physically sink-only.
+for ref,seq in [('K901',['VP_B','VP_A','P6_PASS']),('K902',['VP_C','VP_B','P12_PASS']),
+                ('K903',['VP_D','VP_C','PROG13']),('K904',[None,'P9_PASS','VP_D']),
+                ('K905',[None,'P15_PASS','GND15_SW']),('K2000',['VP_E','VP_MATRIX','PROG11']),
+                ('K2001',['VP_F','VP_E','P14_PASS']),('K2002',['VP_A','VP_F','VP_AUX'])]:
+    for pin,net in enumerate(seq,2):
+        if net:expect(ref,pin,net)
+expect('J2000',1,'VP_AUX')
+for ref,pin,data in [('K657',2,'SCI6'),('K657',7,'SCI14'),('K658',7,'PROG11'),('K660',7,'SCI9')]:expect(ref,pin,data)
+from itertools import product
+def contact_groups(coils):
+    groups=[]
+    for relay,on in coils:
+        pair={pins[f'K{relay}',p] for p in (3,4 if on else 2)}
+        for g in groups.copy():
+            if g & pair:
+                pair.update(g)
+                groups.remove(g)
+        groups.append(pair)
+    return lambda n:next((g for g in groups if n in g),{n})
+destinations=['PROG11','P14_PASS','VP_AUX','P6_PASS','P12_PASS','PROG13','P9_PASS']
+for state in product([0,1],repeat=13):
+    linked=contact_groups(zip([2000,2001,2002,901,902,903,904,905,662,666,2204,2205,2500],state))
+    selected=None if state[12] else next((d for d,on in zip(destinations,state) if on),None)
+    if ('VP_PRE' in linked('VPROG'))!=bool(state[12]):issues.append('SCI precharge isolation')
+    if linked('VPROG') & set(destinations)!=({selected} if selected else set()):
+        issues.append(f'Programming route {state}')
+    if linked('VPROG') & {'GND15_SW','P15_PASS','OBD15'}:issues.append(f'Voltage on sink branch {state}')
+    if linked('GND15_SW') & {'SCI_RX_BUS','SCI7'}:issues.append('Ground to SCI')
+    expected=state[7] and not (state[8] or state[9] or state[10])
+    if ('GND15_SW' in linked('OBD15'))!=bool(expected):issues.append(f'Pin 15 path {state}')
+print('Checked 8192 programming and pin 15 contact states')
+for r in (2200,2201,2202,2203,2204):
+    key=str([6,9,12,14,15][r-2200])
+    for p,n in enumerate(['P'+key+'_PASS','SCI'+key,'SCI'+key+'_TAP'],2):expect(f'K{r}',p,n)
+for state in product([0,1],repeat=7):
+    linked=contact_groups(zip([2200,2201,2202,2203,2206,2207,2208],state))
+    ports=['SCI6','SCI9','SCI12','SCI14']
+    k=2*state[4]+state[5+state[4]]
+    if linked('SCI_TX_BUS') & set(ports)!=({ports[k]} if state[k] else set()):issues.append('SCI selection '+str(state))
+    for port in ports:
+        if linked(port)&(set(ports)-{port}):issues.append('SCI bridge '+str(state))
+print('Checked 128 SCI transmit contact states')
+for p,n in {135:'CAN2_RX',136:'/Digital core/FDCAN2_TX_OPT'}.items():expect('U101',p,n)
+for r,p,n in [('R114',1,'/Digital core/FDCAN2_TX_OPT'),('R114',2,'CAN2_TX'),('U402',1,'CAN2_TX'),('U402',4,'CAN2_RX')]:expect(r,p,n)
+for p,q,n in zip([73,74,75,76,2,3,56,57],[110,111,112,113,25,57,56,138],'NSS SCK MISO MOSI RST_N READY IRQ_N BOOT'.split()):
+    expect('U101',p,'LINK_'+n)
+    expect('U2300',q,'LINK_'+n)
+for p,q,n in zip([37,46,47,69,70,73,74,135,26,28,29,41],[24,23,22,21,20,19,18,17,13,12,11,14],'D0 D1 D2 D3 D4 D5 D6 D7 STP DIR NXT CK'.split()):
+    expect('U2300',p,'ULPI_'+n)
+    expect('U102',q,'ULPI_'+n)
+    if len(nets.get('ULPI_'+n,[]))!=2:issues.append('ULPI ownership '+n)
+for group,nn in [([1,51,57,62,67,74,79,81,93,99,106,114],'+3V3'),([45,73,88,122],'/T1 switch/+1V1_SW'),([5,6,12,19,25,118],'/T1 switch/+1V1_A'),([2,8,9,15,16,24,115,121],'/T1 switch/+3V3_A'),([96,129],'GND')]:
+    for p in group:expect('U1600',p,nn)
+for p,n in {87:'T1_CS',89:'SPI_MOSI',90:'SPI_MISO',91:'SPI_SCK',94:'T1_INT',95:'T1_RST_N',104:'T1_MDIO',105:'T1_MDC',55:'T1_RMII_TX_EN',60:'T1_RMII_TXD1',61:'T1_RMII_TXD0',71:'RGM_RX_CTL',72:'RGM_RX_CLK'}.items():expect('U1600',p,n)
+for k in range(4):expect('U1600',78-k,'RGM_RXD'+str(k))
+for first,ps,prefix,keys in [(1650,[66,65,64,63,68,69],'RGM_','TXD0 TXD1 TXD2 TXD3 TX_CTL TX_CLK'),(1670,[50,49,52,53],'T1_RMII_','RXD0 RXD1 CRS_DV REF_CLK')]:
+    for j,(p,k) in enumerate(zip(ps,keys.split())):
+        expect(f'R{first+j}',1,pins['U1600',p])
+        expect(f'R{first+j}',2,prefix+k)
+expect('R1698',1,'GND')
+for pin,net in {10:'T1_SEL',11:'MUX_OFF',12:'T1_CS',13:'T1_INT',14:'T1_MDC',15:'T1_MDIO',
+                18:'T1_RST_N',19:'GB_MDC',20:'GB_MDIO',21:'GB_RST_N',22:'GB_INT_N',
+                111:'XL_SCK',112:'XL_MISO',113:'XL_MOSI',141:'MCU_OFF'}.items():expect('U101',pin,net)
+for pin,n in [(26,'TXD'),(27,'RXD'),(28,'STB'),(29,'RST_N'),(32,'INT_N'),(33,'MISO'),(34,'MOSI'),(35,'CS_N'),(36,'SCK')]:
+    expect('U1500',pin,'/CAN XL engine/FPGA_XL_'+n)
+for pin,n in [(1,'XL_TXD'),(4,'XL_RXD'),(8,'XL_STB_SAFE')]:expect('U450',pin,n)
+for p,n in [(1,'XL_STB'),(2,'XL_INHIBIT'),(4,'XL_STB_SAFE')]:expect('U2107',p,n)
+for p,n in [(1,'GB_MDC'),(2,'GB_INT_N'),(3,'GB_RST_N'),(7,'GB_AVDD'),(8,'GB_AVDD'),(9,'GB_CORE'),(11,'GB_AVDD'),(12,'TRD_P'),(13,'TRD_N'),(15,'RGM_RX_CTL'),(21,'GB_CORE'),(22,'GB_IO'),(34,'GB_IO'),(36,'GB_MDIO'),(37,'GND'),(27,'RGM_RX_CLK'),(28,'RGM_TX_CLK'),(29,'RGM_TX_CTL')]:
+    expect('U1800',p,n)
+for i in range(4):
+    expect('U1800',33-i,'RGM_TXD'+str(i))
+    expect('U1800',26-i,'RGM_RXD'+str(i))
+for i,(src,dst) in enumerate([('+3V3','GB_IO'),('+3V3','GB_AVDD'),('GB_1V','GB_CORE')]):
+    expect(f'FB{1800+i}',1,src)
+    expect(f'FB{1800+i}',2,dst)
+for i,signals in enumerate([['REF_CLK','RXD0','RXD1','CRS_DV'],['TX_EN','TXD0','TXD1']]):
+    for k,seq in zip(signals,[(4,2,3),(7,5,6),(9,11,10),(12,14,13)]):
+        for p,prefix in zip(seq,['MAC_','TXPHY_','T1_RMII_']):
+            n=prefix+k
+            expect(f'U{1900+i}',p,n)
+            if len(nets.get(n,[]))<2:issues.append('Missing RMII endpoint '+n)
+for i,group in enumerate(['CAN2_3_11 CAN2_6_14','CAN3_12_13 CAN3_1_9','CAN4_3_11 CAN4_12_13','FT_3_11 FT_12_13 FT_1_9','K_OBD7 K_OBD8 K_OBD12 K_OBD13','LIN_OBD7 LIN_OBD15 LIN_OBD8','SW_OBD1 SW_OBD3']):
+    ref=f'U{2100+i}'
+    expect(ref,4,'ROUTE_OFF')
+    expect(ref,6,'PWR_3V3_RST_N')
+    for key,addr,out in zip(group.split(),[1,2,3,5],[14,13,12,11]):
+        expect(ref,addr,'IN_'+key)
+        expect(ref,out,'DRV_'+key)
+        if len(nets.get('DRV_'+key,[]))!=2:issues.append('Driver path '+key)
+for ref,values in {
+    'U1400':['TRIP_REF0','GND','TRIP_IN0','LIMIT_OK','+3V3'],
+    'U1401':['TRIP_REF1','GND','TRIP_IN1','LIMIT_OK','+3V3'],
+    'U1402':['LIMIT_OK','HOST_OK','GND','CLR_N','+3V3'],
+    'U1403':['ARM_REQ','+3V3',None,'GND','PERMIT','CLR_N','+3V3','+3V3'],
+    'U1404':['PERMIT','ARM_REQ','GND','PROG_ARM','+3V3'],
+    'J102':['SVC_TXP','SVC_TXN','SVC_RXP','SVC_RXN','SVC_ACT','GND']
+}.items():
+    for pin,net in enumerate(values,1):
+        if net:expect(ref,pin,net)
+for pin,net in [(4,'ETH_ACT_EN'),(14,'DOIP_REQ'),(15,'DOIP_OPT')]:expect('U109',pin,net)
+for i,p in enumerate([3,1,12,8]):
+    ref='K'+str(1200+i)
+    expect(ref,3,'OBD'+str(p))
+    expect(ref,2,'ROUTE'+str(p))
+    if i<3:
+        q=[11,9,13][i]
+        expect(ref,6,'OBD'+str(q))
+        expect(ref,7,'ROUTE'+str(q))
+        for pin,pol in [(4,'P'),(5,'N')]:
+            net='/DoIP routing/DOIP_V_'+('RX' if i<2 else 'TX')+pol
+            expect(ref,pin,net)
+            expect('K1204' if i<2 else 'K1205',pin,net)
+for ref,key in [('K1204','TX'),('K1205','RX')]:
+    for com,nc,suffix in [(3,2,'P'),(6,7,'N')]:
+        expect(ref,com,'ETH_'+key+suffix)
+        expect(ref,nc,'SVC_'+key+suffix)
+for pin,jack,key in [(1,1,'TXP'),(2,2,'TXN'),(3,3,'RXP'),(4,6,'RXN'),(6,'SH','SHIELD')]:
+    for ref,num in [('J1300',pin),('J1301',jack)]:
+        expect(ref,num,'/Optional cable/CABLE_'+key)
+# SCI pulse branch and switch-off defaults
+for r,seq in {
+    'K2500':['+5V','VP_MATRIX','VPROG','VP_PRE','VPROG_HW_EN','FLASH_FB',None,'FLASH_COIL'],
+    'Q2501':['FLASH_G','VP_PRE','FLASH_S'],'Q2502':['FLASH_G','SCI_TX_BUS','FLASH_S'],
+    'Q2503':['FLASH_GATE_EN','GND','FLASH_D'],
+    'U2204':['SCI_BLOCK','ROUTE_OFF','GND','SCI_INHIBIT','+3V3'],
+    'U2203':['SCI_TX_INV','SCI_DRIVE_OK','GND','SCI_DRV_EN','+3V3'],
+    'U2003':['+5V','REF1250','OBD5'],'R1406':['REF1250','TRIP_REF1'],
+    'D2400':['SVC_TXP','SVC_TXN','GND'],'D2401':['SVC_RXP','SVC_RXN','GND'],
+}.items():
+    for p,n in enumerate(seq,1):
+        if n:expect(r,p,n)
+for p,n in [(34,'FLASH_MODE'),(40,'FLASH_FB'),(100,'FLASH_REQ')]:expect('U101',p,n)
+for p in [21,2,3]:expect('U2200',p,'+3V3')
+for state in product([False,True],repeat=8):
+    values=dict(zip('FLASH_MODE FLASH_FB PROG_ARM EXP_SCI_EN FLASH_REQ SCI_TX TX_DELAY ROUTE_OFF'.split(),state))
+    for j in range(10):
+        if j==3:values['SCI_ALLOW']=state[3] and not (values['SCI_BLOCK'] or state[7])
+        ref='U'+str(2500+j)
+        b=values[pins[ref,2]]
+        if j in [1,6]:out=not b
+        elif j==7:out=b
+        else:out=values[pins[ref,1]] and b
+        values[pins[ref,4]]=out
+    if values['FLASH_GATE_EN']!=(all(state[k] for k in [0,1,3,4,5]) and not state[7]):issues.append('Pulse permission '+str(state))
+    if values['FLASH_GATE_EN'] and values['SCI_DRIVE_OK']:issues.append('Driver collision '+str(state))
+    if values['SCI_BLOCK']!=(state[2] and not(state[0] and state[1])):issues.append('SCI inhibit '+str(state))
+print('Checked 256 pulse logic input combinations')
+for r in [401,402,426,436,450,*range(650,673),*range(1200,1206)]:expect('K'+str(r),1,'BUS_COILS')
+for r in range(710,714):expect('U'+str(r),10,'BUS_COILS')
+for r in range(1200,1206):expect('D'+str(r),1,'BUS_COILS')
+for r,seq in {
+    'J2600':['OBD_SHDN_N','GND','AUX_SHDN_N','GND'],
+    'U2600':['PWR_3V3_RST_N','USB_ISO_PGOOD','GND','HOST_OK','+3V3'],
+    'U2601':[None,'MCU_OFF','GND','RUN_REQ','+3V3'],
+    'U2602':['RUN_REQ','ROUTE_Q','GND','RUN_OK','+3V3'],
+    'U2603':[None,'RUN_OK','GND','ROUTE_OFF','+3V3'],
+    'U2604':['ROUTE_OFF','XL_HOST_OFF','GND','XL_INHIBIT','+3V3'],
+    'U2605':['DOIP_REQ','RUN_OK','GND','DOIP_EN','+3V3'],
+    'U2606':['RUN_REQ','+3V3',None,'GND','ROUTE_Q','HOST_OK','+3V3','+3V3'],
+    'Q2600':['RUN_OK','GND','COIL_GATE'],'Q2601':['COIL_GATE','+5V','BUS_COILS']
+}.items():
+    for p,n in enumerate(seq,1):
+        if n:expect(r,p,n)
+import re,os
+footprints=Path(os.environ.get('KICAD10_FOOTPRINT_DIR','/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints'))
+for c in parts:
+    ref=c.get('ref')
+    if c.find('sheetpath').get('names')=='/Optional cable/':continue
+    fp=c.findtext('footprint','')
+    if ':' not in fp:
+        issues.append('No package '+ref)
+        continue
+    lib,name=fp.split(':')
+    file=(here if lib=='VCI' else footprints)/(lib+'.pretty')/(name+'.kicad_mod')
+    if not file.is_file():
+        issues.append('Missing footprint '+fp)
+        continue
+    pads=set(re.findall(r'\(pad\s+"([^"]+)"',file.read_text()))
+    used={str(p) for r,p in pins if r==ref}
+    allowed={'T101':{'4','5','12','13'},'D2207':{'2'}}.get(ref,set())|{'MP'}
+    if used-pads or pads-used-allowed:issues.append(f'{ref} {fp} missing pads {used-pads} unused pads {pads-used}')
+print('ERC categories',Counter(l.split(']')[0][1:] for l in erc.splitlines() if l.startswith('[')))
+print('Connectivity failures',len(issues))
+for issue in issues:print(issue)
+if issues or any(l.startswith('[') for l in erc.splitlines()):raise SystemExit(1)

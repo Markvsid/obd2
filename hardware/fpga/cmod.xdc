@@ -1,0 +1,12 @@
+# Cmod A7-35T. Physical assignments only. Add timing constraints for the selected IP and board.
+set_property -dict {PACKAGE_PIN L17 IOSTANDARD LVCMOS33} [get_ports {sysclk_12m}]
+set_property -dict {PACKAGE_PIN R3 IOSTANDARD LVCMOS33} [get_ports {xl_txd}]
+set_property -dict {PACKAGE_PIN T3 IOSTANDARD LVCMOS33} [get_ports {xl_rxd}]
+set_property -dict {PACKAGE_PIN R2 IOSTANDARD LVCMOS33} [get_ports {xl_stb}]
+set_property -dict {PACKAGE_PIN T1 IOSTANDARD LVCMOS33} [get_ports {xl_rst_n}]
+set_property -dict {PACKAGE_PIN W2 IOSTANDARD LVCMOS33} [get_ports {xl_int_n}]
+set_property -dict {PACKAGE_PIN V2 IOSTANDARD LVCMOS33} [get_ports {xl_miso}]
+set_property -dict {PACKAGE_PIN W3 IOSTANDARD LVCMOS33} [get_ports {xl_mosi}]
+set_property -dict {PACKAGE_PIN V3 IOSTANDARD LVCMOS33} [get_ports {xl_cs_n}]
+set_property -dict {PACKAGE_PIN W5 IOSTANDARD LVCMOS33} [get_ports {xl_sck}]
+create_clock -name sysclk_12m -period 83.333 [get_ports {sysclk_12m}]

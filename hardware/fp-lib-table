@@ -1,0 +1,2 @@
+(fp_lib_table (version 7)
+ (lib (name "VCI")(type "KiCad")(uri "${KIPRJMOD}/VCI.pretty")(options "")(descr "VCI provisional land patterns")))
