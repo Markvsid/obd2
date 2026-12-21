@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="-40 -37 360 280">
+<style>text{font-family:Arial,sans-serif;fill:#152c42;font-size:3px}.zone{font-size:4px;font-weight:bold}.small{font-size:2.6px}</style>
+<rect x="-40" y="-37" width="360" height="280" fill="white"/>
+<text x="-15" y="-25" style="font-size:7px;font-weight:bold">VCI   /   Mechanical datum and placement regions</text>
+<text x="-15" y="-17">COMPONENT SIDE    •    mm from upper left    •    +X right, +Y down    •    Proposed enclosure interface    •    No routing</text>
+<rect x="0" y="0" width="280" height="220" fill="#f4f8fa" stroke="#132e49" stroke-width=".6"/>
+<path d="M0 -2V-10M280 -2V-10M0 -7H130M150 -7H280M-2 0H-11M-2 220H-11M-8 0V104M-8 116V220" stroke="#425566" stroke-width=".24" fill="none"/>
+<text x="140" y="-6" text-anchor="middle" class="zone">280</text><text x="-8" y="111" text-anchor="middle" class="zone">220</text>
+<rect x="22" y="15" width="51" height="108" rx="1" fill="#dcebef"/><text x="47.5" y="26" class="zone" text-anchor="middle">Programming</text>
+<rect x="74" y="15" width="134" height="110" rx="1" fill="#dcebef"/><text x="141.0" y="26" class="zone" text-anchor="middle">Vehicle networks / DoIP</text>
+<rect x="209" y="17" width="60" height="101" rx="1" fill="#dcebef"/><text x="239.0" y="28" class="zone" text-anchor="middle">Power</text>
+<rect x="12" y="125" width="61" height="46" rx="1" fill="#dcebef"/><text x="42.5" y="136" class="zone" text-anchor="middle">SCI</text>
+<rect x="74" y="126" width="107" height="70" rx="1" fill="#dcebef"/><text x="127.5" y="137" class="zone" text-anchor="middle">MCUs / Ethernet</text>
+<rect x="182" y="126" width="85" height="79" rx="1" fill="#dcebef"/><text x="224.5" y="137" class="zone" text-anchor="middle">Telemetry / trips</text>
+<rect x="0" y="178" width="43.5" height="42" rx="1" fill="#dcebef"/><text x="21.75" y="189" class="zone" text-anchor="middle">USB host</text>
+<path d="M0 175.5H46V220" stroke="#ecaf68" fill="none" stroke-width="5"/>
+<circle cx="6" cy="6" r="4.5" fill="#dce9de"/><circle cx="6" cy="6" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<circle cx="196" cy="6" r="4.5" fill="#dce9de"/><circle cx="196" cy="6" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<circle cx="274" cy="6" r="4.5" fill="#dce9de"/><circle cx="274" cy="6" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<circle cx="6" cy="214" r="4.5" fill="#dce9de"/><circle cx="6" cy="214" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<circle cx="191" cy="214" r="4.5" fill="#dce9de"/><circle cx="191" cy="214" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<circle cx="274" cy="214" r="4.5" fill="#dce9de"/><circle cx="274" cy="214" r="1.6" stroke="#183748" fill="white" stroke-width=".3"/>
+<rect x="20.655" y="211.54" width="10.69" height="8.99" fill="#225265" rx=".5"/><circle cx="26" cy="216.325" r=".5" fill="white"/>
+<text x="26.0" y="210.04" text-anchor="middle" class="small">J101</text>
+<rect x="120.895" y="0.004999999999999005" width="29.21" height="13.72" fill="#225265" rx=".5"/><circle cx="125" cy="9.45" r=".5" fill="white"/>
+<text x="135.5" y="17.125" text-anchor="middle" class="small">J600</text>
+<rect x="-14.024999999999999" y="63.475" width="34.05" height="13.05" fill="#225265" rx=".5"/><circle cx="14" cy="70" r=".5" fill="white"/>
+<text x="3.0" y="79.92500000000001" text-anchor="middle" class="small">J2000</text>
+<rect x="237.975" y="209.275" width="11.05" height="10.315" fill="#225265" rx=".5"/><circle cx="241" cy="213.8" r=".5" fill="white"/>
+<text x="243.5" y="207.775" text-anchor="middle" class="small">J801</text>
+<rect x="41.275" y="196.08" width="9.45" height="7.795" fill="#225265" rx=".5"/><circle cx="46" cy="200" r=".5" fill="white"/>
+<text x="46.0" y="194.58" text-anchor="middle" class="small">U103</text>
+<rect x="112.875" y="209.675" width="8.25" height="6.65" fill="#225265" rx=".5"/><circle cx="117" cy="213" r=".5" fill="white"/>
+<text x="117.0" y="208.175" text-anchor="middle" class="small">J1600</text>
+<rect x="130.495" y="209.675" width="7.01" height="6.65" fill="#225265" rx=".5"/><circle cx="134" cy="213" r=".5" fill="white"/>
+<text x="134.0" y="208.175" text-anchor="middle" class="small">J1800</text>
+<rect x="210.245" y="209.675" width="9.51" height="6.65" fill="#225265" rx=".5"/><circle cx="215" cy="213" r=".5" fill="white"/>
+<text x="215.0" y="208.175" text-anchor="middle" class="small">J2600</text>
+<rect x="162.17" y="209.45" width="7.635" height="7.1" fill="#225265" rx=".5"/><circle cx="166" cy="213" r=".5" fill="white"/>
+<text x="165.98749999999998" y="207.95" text-anchor="middle" class="small">J105</text>
+<rect x="149.205" y="197.205" width="3.59" height="16.29" fill="#225265" rx=".5"/><circle cx="151" cy="199" r=".5" fill="white"/>
+<text x="151.0" y="195.705" text-anchor="middle" class="small">J102</text>
+<rect x="58.205" y="197.205" width="3.59" height="16.29" fill="#225265" rx=".5"/><circle cx="60" cy="199" r=".5" fill="white"/>
+<text x="60.0" y="195.705" text-anchor="middle" class="small">J2300</text>
+<rect x="271.205" y="40.205" width="3.59" height="21.37" fill="#225265" rx=".5"/><circle cx="273" cy="42" r=".5" fill="white"/>
+<text x="273.0" y="64.97500000000001" text-anchor="middle" class="small">J703</text>
+<rect x="227.685" y="8.055" width="16.55" height="7.29" fill="#225265" rx=".5"/><circle cx="231" cy="10" r=".5" fill="white"/>
+<text x="235.96" y="18.744999999999997" text-anchor="middle" class="small">F801</text>
+<rect x="247.685" y="8.055" width="16.55" height="7.29" fill="#225265" rx=".5"/><circle cx="251" cy="10" r=".5" fill="white"/>
+<text x="255.96" y="18.744999999999997" text-anchor="middle" class="small">F802</text>
+<text x="0" y="230">6 × Ø3.2 NPTH    •    R4.5 mounting clearance    •    5 mm isolation barrier in orange    •    Dark envelopes show reserved footprints, white dots mark origins.</text>
+<text x="0" y="236">Staging regions only. Verify connector cutouts and plug insertion against physical samples before enclosure release.</text></svg>

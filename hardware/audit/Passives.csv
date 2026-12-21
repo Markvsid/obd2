@@ -1,0 +1,186 @@
+Value,Footprint,Manufacturer,MPN,Source,Status,Notes,Length,Width,End,LengthTol,WidthTol,MinEnd
+100nF,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R9BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0402KRX7R9BB104,Selected,10% 50 V X7R,1.0,0.5,0.25,0.05,0.05,0.15
+15pF,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN150,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN150,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+12pF,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN120,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN120,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+2.2uF,VCI:C_0603_Wide,YAGEO,CC0603KRX7R7BB225,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB225,Selected,10% 16 V X7R,1.6,0.8,0.4,0.2,0.2,0.2
+4.7uF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX5R7BB475,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX5R7BB475,Selected,10% 16 V X5R,1.6,0.8,0.4,0.15,0.15,0.2
+10uF,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KRX5R7BB106,https://yageogroup.com/component-documentation/download/specsheet/CC0805KRX5R7BB106,Selected,10% 16 V X5R,2.0,1.25,0.5,0.2,0.2,0.25
+1uF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB105,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB105,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+4.7uF,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R7BB475,https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R7BB475,Selected,10% 16 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+1uF 10V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB105,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB105,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+10pF,Capacitor_SMD:C_0402_1005Metric,KEMET,C0402C100J5GACTU,https://yageogroup.com/component-documentation/download/specsheet/C0402C100J5GACTU,Selected,5% 50 V C0G,1.0,0.5,0.3,0.05,0.05,0.2
+4.7nF_2kV,Capacitor_SMD:C_1210_3225Metric,KEMET,C1210C472KGRACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C472KGRACTU,Selected,2 kV X7R 10%. Confirm working voltage and board clearance.,3.2,2.5,0.5,0.2,0.2,0.25
+470pF C0G,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN471,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN471,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+18pF,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN180,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN180,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+1nF_2kV,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C102KGRACTU,https://yageogroup.com/component-documentation/download/specsheet/C1206C102KGRACTU,Selected,10% 2000 V X7R,3.2,1.6,0.5,0.2,0.2,0.25
+100nF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+4.7uF,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C475K5RACTU,https://yageogroup.com/component-documentation/download/specsheet/C1206C475K5RACTU,Selected,10% 50 V X7R,3.2,1.6,0.5,0.2,0.2,0.25
+4.7nF/100V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB472,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB472,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+30p C0G,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN300,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN300,Selected,5% 50 V C0G,1.6,0.8,0.35,0.1,0.1,0.2
+100nF/50V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+10uF/50V,VCI:C_1206_Wide,YAGEO,CC1206KKX5R9BB106,https://yageogroup.com/component-documentation/download/specsheet/CC1206KKX5R9BB106,Selected,10% 50 V X5R,3.2,1.6,0.6,0.3,0.3,0.3
+220pF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN221,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN221,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+100pF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN101,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN101,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+10uF/16V,Capacitor_SMD:C_1206_3216Metric,YAGEO,CC1206KKX7R7BB106,https://yageogroup.com/component-documentation/download/specsheet/CC1206KKX7R7BB106,Selected,10% 16 V X7R,3.2,1.6,0.525,0.3,0.2,0.25
+47pF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN470,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN470,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+100nF_100V,Capacitor_SMD:C_0805_2012Metric,KEMET,C0805C104K1RACTU,https://yageogroup.com/component-documentation/download/specsheet/C0805C104K1RACTU,Selected,10% 100 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+100nF_50V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+220uF_63V,VCI:A783_MW,KEMET,A783MW227M1JLAS013,https://yageogroup.com/component-documentation/download/specsheet/A783MW227M1JLAS013,Selected,"D10 mm, height up to 16.8 mm. Confirm lid clearance and reflow.",,,,,,
+10uF_63V,Capacitor_SMD:C_1210_3225Metric,Murata,GRM32ER71J106KA12L,https://www.manualslib.com/manual/3927737/Murata-Grm32er71j106ka12l.html,Selected,X7R. Check effective capacitance.,3.2,2.5,0.3,0.3,0.2,0.3
+2.2uF_16V,VCI:C_0603_Wide,YAGEO,CC0603KRX7R7BB225,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB225,Selected,10% 16 V X7R,1.6,0.8,0.4,0.2,0.2,0.2
+220nF_16V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB224,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB224,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+22nF_16V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB223,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB223,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+4.7uF_100V,VCI:C_1210_Wide,YAGEO,CC1210KKX7R0BB475,https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R0BB475,Selected,10% 100 V X7R,3.2,2.5,0.5,0.4,0.3,0.25
+100nF_100V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+47uF_10V,VCI:C_1210_Wide,KEMET,C1210C476K8RACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C476K8RACTU,Selected,10% 10 V X7R,3.2,2.5,0.5,0.3,0.22,0.25
+100nF_16V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+10uF_10V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KRX5R7BB106,https://yageogroup.com/component-documentation/download/specsheet/CC0805KRX5R7BB106,Selected,10% 16 V X5R,2.0,1.25,0.5,0.2,0.2,0.25
+3.3nF_16V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB332,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB332,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+22uF_10V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805MKX5R6BB226,https://yageogroup.com/component-documentation/download/specsheet/CC0805MKX5R6BB226,Selected,20% 10 V X5R,2.0,1.25,0.5,0.2,0.2,0.25
+4.7uF 16V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R7BB475,https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R7BB475,Selected,10% 16 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+10nF,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB103,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB103,Selected,10% 50 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+10uF 50V,VCI:C_1210_Wide,KEMET,C1210C106K5RACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C106K5RACTU,Selected,10% 50 V X7R,3.2,2.5,0.5,0.4,0.3,0.25
+100nF 50V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+4.7uF 50V,VCI:C_1210_Wide,YAGEO,CC1210KKX7R0BB475,https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R0BB475,Selected,10% 100 V X7R,3.2,2.5,0.5,0.4,0.3,0.25
+22uF 35V,VCI:C_1210_Wide,Cal-Chip,GMC32X5R226M35NT,https://calchip.com/wp-content/uploads/2023/05/gmc_series.pdf,Selected,X5R 20%. Check effective capacitance and thermal margin.,3.2,2.5,0.25,0.3,0.3,0.25
+1uF 50V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R0BB105,https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R0BB105,Selected,10% 100 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+1n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB102,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB102,Selected,10% 50 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+100n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+4u7,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX5R7BB475,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX5R7BB475,Selected,10% 16 V X5R,1.6,0.8,0.4,0.15,0.15,0.2
+10uF 16V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KRX5R7BB106,https://yageogroup.com/component-documentation/download/specsheet/CC0805KRX5R7BB106,Selected,10% 16 V X5R,2.0,1.25,0.5,0.2,0.2,0.25
+10uF 10V,VCI:C_0603_Wide,YAGEO,CC0603KRX5R6BB106,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX5R6BB106,Selected,10% 10 V X5R,1.6,0.8,0.4,0.2,0.2,0.2
+22pF C0G,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN220,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN220,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+22uF 6.3V,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805MKX5R6BB226,https://yageogroup.com/component-documentation/download/specsheet/CC0805MKX5R6BB226,Selected,20% 10 V X5R,2.0,1.25,0.5,0.2,0.2,0.25
+10uF 6.3V,VCI:C_0603_Wide,YAGEO,CC0603KRX5R6BB106,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX5R6BB106,Selected,10% 10 V X5R,1.6,0.8,0.4,0.2,0.2,0.2
+4.7uF 6.3V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX5R7BB475,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX5R7BB475,Selected,10% 16 V X5R,1.6,0.8,0.4,0.15,0.15,0.2
+100nF 100V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R0BB104,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB104,Selected,10% 100 V X7R,1.6,0.8,0.4,0.1,0.1,0.3
+4.7nF 1kV,Capacitor_SMD:C_0805_2012Metric,KEMET,C0805C472MDRACTU,https://yageogroup.com/component-documentation/download/specsheet/C0805C472MDRACTU,Selected,20% 1000 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+4.7nF 2kV,Capacitor_SMD:C_1210_3225Metric,KEMET,C1210C472KGRACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C472KGRACTU,Selected,2 kV X7R 10%. Confirm working voltage and board clearance.,3.2,2.5,0.5,0.2,0.2,0.25
+18pF C0G,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402JRNPO9BN180,https://yageogroup.com/component-documentation/download/specsheet/CC0402JRNPO9BN180,Selected,5% 50 V C0G,1.0,0.5,0.25,0.05,0.05,0.15
+100n 100V 1%,Capacitor_SMD:C_1210_3225Metric,KEMET,C1210C104F1GACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C104F1GACTU,Selected,1% 100 V C0G,3.2,2.5,0.5,0.2,0.2,0.25
+4n7 1kV,Capacitor_SMD:C_1210_3225Metric,KEMET,C1210C472MGRACTU,https://yageogroup.com/component-documentation/download/specsheet/C1210C472MGRACTU,Selected,20% 2000 V X7R,3.2,2.5,0.5,0.2,0.2,0.25
+10u,Capacitor_SMD:C_1206_3216Metric,YAGEO,CC1206KKX7R7BB106,https://yageogroup.com/component-documentation/download/specsheet/CC1206KKX7R7BB106,Selected,10% 16 V X7R,3.2,1.6,0.525,0.3,0.2,0.25
+22u,Capacitor_SMD:C_1206_3216Metric,YAGEO,CC1206KKX5R7BB226,https://yageogroup.com/component-documentation/download/specsheet/CC1206KKX5R7BB226,Selected,10% 16 V X5R,3.2,1.6,0.5,0.3,0.2,0.25
+1u,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB105,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB105,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+10n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB103,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB103,Selected,10% 50 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+2u2,VCI:C_0603_Wide,YAGEO,CC0603KRX7R7BB225,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB225,Selected,10% 16 V X7R,1.6,0.8,0.4,0.2,0.2,0.2
+15p C0G,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN150,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN150,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+15p,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN150,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN150,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+47n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB473,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB473,Selected,10% 50 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+2u2 10V X7R,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R6BB225,https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R6BB225,Selected,10% 10 V X7R,2.0,1.25,0.5,0.2,0.2,0.25
+2u2 100V,VCI:C_1210_Wide,YAGEO,CC1210KKX7R0BB225,https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R0BB225,Selected,10% 100 V X7R,3.2,2.5,0.5,0.4,0.3,0.25
+22u 25V,VCI:C_1210_Wide,YAGEO,CC1210KKX7R8BB226,https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R8BB226,Selected,10% 25 V X7R,3.2,2.5,0.5,0.4,0.3,0.25
+3n3 16V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R7BB332,https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB332,Selected,10% 16 V X7R,1.6,0.8,0.4,0.1,0.1,0.2
+56p 50V,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603JRNPO9BN560,https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN560,Selected,5% 50 V C0G,1.6,0.8,0.4,0.1,0.1,0.2
+2n2 50V,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R9BB222,https://yageogroup.com/component-documentation/download/specsheet/CC0402KRX7R9BB222,Selected,10% 50 V X7R,1.0,0.5,0.25,0.05,0.05,0.15
+XAL7070-682,Inductor_SMD:L_Coilcraft_XAL7070-XXX,Coilcraft,XAL7070-682MEC,https://www.coilcraft.com/getmedia/1ba55433-bcc8-4838-9b21-382f497e12e0/xal7070.pdf,Selected,Drawing p1. Pads 1.92 x 6.50 on 4.82 mm centers.,,,,,,
+XAL4020-222,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Coilcraft,XAL4020-222MEC,https://www.coilcraft.com/getmedia/6adcb47d-8b55-416c-976e-1e22e0d2848c/xal4000.pdf,Selected,Drawing p4. Pads 0.98 x 3.4 on 2.37 mm centers.,,,,,,
+10uH 4A,Inductor_SMD:L_Coilcraft_XAL7070-XXX,Coilcraft,XAL7070-103MEC,https://www.coilcraft.com/getmedia/1ba55433-bcc8-4838-9b21-382f497e12e0/xal7070.pdf,Selected,Drawing p1. Pads 1.92 x 6.50 on 4.82 mm centers. 7.5 A Isat.,,,,,,
+2.2uH,VCI:ECS_MPI2520,ECS,ECS-MPI2520R0-2R2-R,https://ecsxtal.com/store/pdf/ECS-MPI2520-SMD-POWER-INDUCTOR.pdf,Selected,Land pattern p2. Pads 0.8 x 2.2 gap 1.2 mm.,,,,,,
+2u2,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Coilcraft,XAL4020-222MEC,https://www.coilcraft.com/getmedia/6adcb47d-8b55-416c-976e-1e22e0d2848c/xal4000.pdf,Selected,Drawing p4. Pads 0.98 x 3.4 on 2.37 mm centers.,,,,,,
+68uH,Inductor_SMD:L_Coilcraft_MSS1246T-XXX,Coilcraft,MSS1246T-683MLC,https://www.coilcraft.com/getmedia/dec41de3-f4b7-4c07-b144-cc21921ccfd5/mss1246t.pdf,Selected,Drawing p2 rotated 90 deg. Pads 4 x 5.5 on 8.5 mm centers.,,,,,,
+0R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402JR-070RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402JR-070RL,Selected,5% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+1k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-071KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-071KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+1k50 1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-071K5L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-071K5L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+12k_1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0712KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0712KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+100k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07100KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+5.1k_1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-075K1L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-075K1L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+1M,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-071ML,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+33R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0733RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0733RL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+1.5k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-071K5L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-071K5L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+12.1k_1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0712K1L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0712K1L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+49.9R_1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0749R9L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0749R9L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+75R,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0775RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0775RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+470R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07470RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+10k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-0710KL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710KL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+60.4R 1% TE 2176529-8,VCI:TE_3504G,TE Connectivity,3504G3A60R4FTDF,https://www.te.com/en/product-2176529-8.html,Selected,Confirm 6 W thermal conditions.,,,,,,
+510R 2W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W510RL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W510RL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+1k 1W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W1KL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W1KL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+6.49k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-076K49L,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-076K49L,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+4.7k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-074K7L,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+47k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-0747KL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0747KL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+15.8k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-0715K8L,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0715K8L,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+100R 1W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W100RL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W100RL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+15k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-0715KL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0715KL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+47R 1W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W47RL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W47RL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+1k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-071KL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-071KL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+680k,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-07680KL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-07680KL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+0R 10A link,VCI:WSL2512_9,Vishay,WSL251200000ZEA9,https://www.vishay.com/docs/30192/wsl-9.pdf,Selected,Verify 10 A over temperature and board copper.,,,,,,
+10R,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-0710RL,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710RL,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+10R,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10mR_1W_1%,Resistor_SMD:R_2512_6332Metric,YAGEO,RL2512FK-070R01L,https://yageogroup.com/component-documentation/download/specsheet/RL2512FK-070R01L,Selected,1% 0.1 V 1 W at 70 C,6.35,3.2,0.5,0.1,0.15,0.3
+100k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07100KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+24.9k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0724K9L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0724K9L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+309k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07309KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07309KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+280k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07280KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07280KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07100KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+47k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0747KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+78.7k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0778K7L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0778K7L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+392k_1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07392KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07392KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+1.5k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-071K5L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-071KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+30.9k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0730K9L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0730K9L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07100KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07100KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+14.0k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0714KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0714KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+20.0k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0720KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0720KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+0.05R 1W 1%,VCI:WSL2512_9,Vishay Dale,WSL2512R0500FEA,https://www.vishay.com/docs/30100/wsl.pdf#page=2,Selected,WSL2512 7–500 mΩ range. Lands 1.65 × 3.68 mm with 4.06 mm gap. Kelvin pickup at inner edges.,,,,,,
+4.7k 0.5W,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-7W4K7L,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-7W4K7L,Selected,1% 200 V 0.5 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+470R 2W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W470RL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W470RL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+0.1R 1W 1%,VCI:WSL2512_9,Vishay Dale,WSL2512R1000FEA,https://www.vishay.com/docs/30100/wsl.pdf#page=2,Selected,WSL2512 7–500 mΩ range. Lands 1.65 × 3.68 mm with 4.06 mm gap. Kelvin pickup at inner edges.,,,,,,
+127k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07127KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07127KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+41.2k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0741K2L,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0741K2L,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0710KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0710KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+80k 0.1%,Resistor_SMD:R_0603_1608Metric,Vishay,PTN0603Y8002BST1,https://www.vishay.com/docs/60026/ptn.pdf#page=2,Selected,0.1% thin film.,1.6256,0.8128,0.3048,0.1524,0.127,0.1778
+402k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07402KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07402KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100m 0.1%,VCI:PCSR2512,C&B RESI,PCSR2512BR100M6,https://s.resistor.today/shop/products/epdf/PCSR2512.pdf,Selected,"Drawing p2. Current 1.65 x 2.0, sense 1.4 x 1.2, gap X 4.0 Y 0.5 mm.",,,,,,
+40.7k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0740K7L,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0740K7L,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+1k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD071KL,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD071KL,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+4k7,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-074K7L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-074K7L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+20k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0720KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0720KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+470k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD07470KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD07470KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+64.9k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD0764K9L,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD0764K9L,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+100R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07100RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100RL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+15k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0715KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0715KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+2.7k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-072K7L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-072K7L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+100k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD07100KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD07100KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+10k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD0710KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD0710KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+365k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD07365KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD07365KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+172k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD07172KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD07172KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+1k 0.1%,Resistor_SMD:R_0805_2012Metric,YAGEO,RT0805BRD071KL,https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD071KL,Selected,0.1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+4k7,Resistor_SMD:R_0805_2012Metric,YAGEO,RC0805FR-074K7L,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L,Selected,1% 150 V 0.125 W at 70 C,2.0,1.25,0.35,0.1,0.1,0.15
+33R,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0733RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0733RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100R,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07100RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100k 1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07100KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+120k 1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07120KL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07120KL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+6.49k 0.1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RT0402BRD076K49L,https://yageogroup.com/component-documentation/download/specsheet/RT0402BRD076K49L,Selected,0.1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.1,0.05,0.15
+1k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-071KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+22R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0722RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0722RL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+2.2k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-072K2L,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-072K2L,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+330R,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-07330RL,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07330RL,Selected,1% 50 V 0.063 W at 70 C,1.0,0.5,0.25,0.05,0.05,0.15
+1k 1%,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-071KL,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-071KL,Selected,1% 200 V 0.25 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+24k9 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0724K9L,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0724K9L,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+2k49,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-072K49L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072K49L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+2k2,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-072K2L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072K2L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07100RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-07100RL,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07100RL,Selected,1% 200 V 0.25 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+22k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0722KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+24k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0724KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0724KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+7.5k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-077K5L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-077K5L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+470k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07470KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+33,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0733RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0733RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10k,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-0710KL,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-0710KL,Selected,1% 200 V 0.25 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+1k 2W,Resistor_SMD:R_2512_6332Metric,YAGEO,RC2512FK-7W1KL,https://yageogroup.com/component-documentation/download/specsheet/RC2512FK-7W1KL,Selected,1% 200 V 2 W at 70 C,6.35,3.1,0.6,0.1,0.15,0.4
+15k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0715KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0715KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+820R 1% 0.5W,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-7W820RL,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-7W820RL,Selected,1% 200 V 0.5 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+330R,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07330RL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07330RL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+10R 1%,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-0710RL,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-0710RL,Selected,1% 200 V 0.25 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+15k4 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0715K4L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0715K4L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+100k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07100KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+453k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-07453KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07453KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+49k9 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0749K9L,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0749K9L,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+47k 1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0747KL,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL,Selected,1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1
+2R2 1%,Resistor_SMD:R_1206_3216Metric,YAGEO,RC1206FR-072R2L,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-072R2L,Selected,1% 200 V 0.25 W at 70 C,3.1,1.6,0.45,0.1,0.1,0.25
+24.9k 0.1%,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0724K9L,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0724K9L,Selected,0.1% 75 V 0.1 W at 70 C,1.6,0.8,0.25,0.1,0.1,0.1

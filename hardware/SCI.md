@@ -31,7 +31,7 @@ In this implementation (matching the integration brief):
 - `R2220` (100 kΩ to `+5V`) holds the internal `SCI_RX_BUS` node idle HIGH whenever relays are open.
 - **Divider & clamp:** `R2221` (47 kΩ) / `R2222` (22 kΩ) ratio `0.3188`, `C2210` (100 pF filter), `D2202` (`BAT54S` clamp to `GND` / `+3V3`).
 - **Threshold:** `U2209` (`TLV9022DR`, unit 2 monitors the Q2200 shunt). `R2223` (24 kΩ) / `R2224` (7.5 kΩ) gives `V_REF = 0.786 V` → **`V_TH ≈ 2.46 V`** at the bus (compatible with both 5 V and 12 V SCI levels). `R2226` (470 kΩ) feedback adds `~0.32 V` bus hysteresis. `R2225` (10 kΩ PU to `+3V3`) + `R2227` (33 Ω series) → `SCI_RX`.
-- **Switchable RX pull-up (OFF by default):** `K2209` (`G6K-2F-Y-DC5`) selects `+5V` (NC default) or `LEG_12V` (NO) onto `SCI_PU_RAIL`. `U2207` (`SN74LVC1G08DBVR`) gates `SCI_PU_EN = EXP_PU_EN & SCI_ALLOW`. `Q2204` (`2N7002`) → `Q2203` (`BSS84`, −50 V P-FET with `D2207` `BZX84C10` 10 V `V_GS` clamp) → `D2203` (`BAT46W` 100 V reverse-block preventing 20 V backfeed into `+5V`) → `R2231` (1 kΩ, 0805) → `SCI_RX_BUS`. **Keep `EXP_PU_EN = 0` when pin 15 grounding is active.**
+- **Switchable RX pull-up (OFF by default):** `K2209` (`IM03GR`) selects `+5V` (NC default) or `LEG_12V` (NO) onto `SCI_PU_RAIL`. `U2207` (`SN74LVC1G08DBVR`) gates `SCI_PU_EN = EXP_PU_EN & SCI_ALLOW`. `Q2204` (`2N7002`) → `Q2203` (`BSS84`, −50 V P-FET with `D2207` `BZX84C10` 10 V `V_GS` clamp) → `D2203` (`BAT46W` 100 V reverse-block preventing 20 V backfeed into `+5V`) → `R2231` (1 kΩ, 0805) → `SCI_RX_BUS`. **Keep `EXP_PU_EN = 0` when pin 15 grounding is active.**
 
 ---
 
@@ -52,8 +52,8 @@ U2209B compares R2508 (10 Ω) against 201 mV. An overload clears U2510 via U2901
 - **All 5 bypasses (`K2200–K2204`)** route `SCIx` (`COM1`, pin 3) → `Px_PASS` (`NC1`, pin 2) when unenergized.
 - **TX 4:1 exclusive contact tree (`K2206–K2208`):**
   - `K2206`: `SCI_TX_BUS` → `TX_GRP_A` (NC) / `TX_GRP_B` (NO), coil `RLY_GRP_B_N` ← `U2208` (`EXP_TX12_SEL | EXP_TX14_SEL`).
-  - `K2207`: `TX_GRP_A` → `SCI6_TAP` (NC) / `SCI9_TAP` (NO), coil `RLY_TX9_N` (shared with `K2201`, 56 mA total).
-  - `K2208`: `TX_GRP_B` → `SCI12_TAP` (NC) / `SCI14_TAP` (NO), coil `RLY_TX14_N` (shared with `K2203`, 56 mA total).
+  - `K2207`: `TX_GRP_A` → `SCI6_TAP` (NC) / `SCI9_TAP` (NO), coil `RLY_TX9B_N` driven by Q2205 from the same request as K2201.
+  - `K2208`: `TX_GRP_B` → `SCI12_TAP` (NC) / `SCI14_TAP` (NO), coil `RLY_TX14B_N` driven by Q2206 from the same request as K2203.
 - **RX 2:1 exclusive mux (`K2204` + `K2205`) with Pole-2 cross-coupled coil mutex:**
   - `K2204`: `COM1(3)=SCI15`, `NC1(2)=P15_PASS` (to `K905`), `NO1(4)=SCI15_TAP`; `COM2(6)=SCI_5V_COIL`, `NC2(7)=K2205_COIL_P`.
   - `K2205`: `COM1(3)=SCI_RX_BUS`, `NC1(2)=SCI15_TAP`, `NO1(4)=SCI7`; `COM2(6)=SCI_5V_COIL`, `NC2(7)=K2204_COIL_P`.
@@ -90,4 +90,4 @@ All Port 0 bits (`P00–P07`) and `P10` have **10 kΩ pull-downs (`R2201–R2209
 ---
 
 
-SCI_BLOCK is asserted during ordinary programming and grounding. The preselected flash branch uses separate hardware permission. Verify logic thresholds, ECU pull-ups, line capacitance, resistor pulse ratings, discharge and fault recovery on a protected fixture.
+SCI_BLOCK is asserted during ordinary programming and grounding. The preselected flash branch uses separate hardware permission. K652 pins 2 and 7 feed SCI6 and SCI14 directly when K650 and K652 are released. Verify logic thresholds, ECU pull-ups, line capacitance, resistor pulse ratings, discharge and fault recovery on a protected fixture.

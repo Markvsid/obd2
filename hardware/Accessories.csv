@@ -1,0 +1,12 @@
+Assembly,For,Manufacturer,MPN,Quantity,Notes,Source
+PCB,F801 F802,Keystone Electronics,3568,2,One holder per MINI fuse,https://www.keyelco.com/product.cfm/product_id/306
+H600,J600,Molex,43025-1600,1,16-position cable housing,https://www.molex.com/en-us/products/part-detail/430251600
+H600,J600,Molex,43030-0007,13,22 AWG signals,https://www.molex.com/en-us/products/part-detail/430300007
+H600,J600,Molex,43030-0038,3,18 AWG supply and returns,https://www.molex.com/en-us/products/part-detail/430300038
+H600 Type A,J1962,KDS,33114-PVC,1,Choose A or B per harness,https://kds-online.de/en/obd-2-connector-44-pvc-j1962-typ-a-12v-male-with-35mm-pvc-strain-relief.html
+H600 Type B,J1962,KDS,32010,1,Choose A or B per harness,https://kds-online.de/en/obd-2-connector-08-j1962-typ-b-24v-male.html
+Optional bench cable,F1300,Littelfuse,FHAC0001Z,1,32 V ATO holder for regulated bench source only,https://www.digikey.com/en/products/detail/littelfuse-inc/FHAC0001Z/146690
+Optional bench cable,J1302,TE Connectivity,5-963715-1,2,Unsealed MQS receptacle contacts for 0.5 mm² wire,https://www.te.com/en/product-5-963715-1.html
+Optional bench cable,J1303,Molex,43031-0007,2,20 AWG male contacts,https://www.molex.com/en-us/products/part-detail/430310007
+Optional bench source,J1303,Molex,43025-0200,1,Supply-side receptacle,https://www.molex.com/en-us/products/part-detail/430250200
+Optional bench source,J1303,Molex,43030-0007,2,20 AWG female contacts,https://www.molex.com/en-us/products/part-detail/430300007

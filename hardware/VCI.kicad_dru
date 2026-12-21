@@ -1,0 +1,16 @@
+(version 1)
+(rule "USB and Ethernet reference planes"
+ (condition "A.Type == 'Track' && (A.NetClass == 'USB90' || A.NetClass == 'Ethernet100') && A.Layer != 'F.Cu' && A.Layer != 'B.Cu'")
+ (constraint disallow track))
+(rule "Keep eFuse island separate"
+ (condition "(A.NetName == 'EFUSE_RTN' && B.NetName == 'GND') || (A.NetName == 'GND' && B.NetName == 'EFUSE_RTN')")
+ (constraint clearance (min 0.20mm)))
+(rule "USB isolation spacing"
+ (condition "A.NetName != '' && B.NetName != '' && ((A.NetName == '/Digital core/ISO_XI1' || A.NetName == '/Digital core/ISO_XO1' || A.NetName == '/Digital core/USB_CC1' || A.NetName == '/Digital core/USB_CC2' || A.NetName == '/Digital core/USB_CON_DM' || A.NetName == '/Digital core/USB_CON_DP' || A.NetName == '/Digital core/USB_HOST_DM' || A.NetName == '/Digital core/USB_HOST_DP' || A.NetName == '/Digital core/USB_SHIELD' || A.NetName == '/Digital core/USB_VBUS_F' || A.NetName == '/Digital core/USB_VBUS_RAW' || A.NetName == 'HOST_3V3' || A.NetName == 'USB_GND_ISO' || A.NetName == 'USB_VBUS_ISO' || A.NetName == 'unconnected-(J101-SBU1-PadA8)' || A.NetName == 'unconnected-(J101-SBU2-PadB8)' || A.NetName == 'unconnected-(U2700-NC-Pad4)') && !(B.NetName == '/Digital core/ISO_XI1' || B.NetName == '/Digital core/ISO_XO1' || B.NetName == '/Digital core/USB_CC1' || B.NetName == '/Digital core/USB_CC2' || B.NetName == '/Digital core/USB_CON_DM' || B.NetName == '/Digital core/USB_CON_DP' || B.NetName == '/Digital core/USB_HOST_DM' || B.NetName == '/Digital core/USB_HOST_DP' || B.NetName == '/Digital core/USB_SHIELD' || B.NetName == '/Digital core/USB_VBUS_F' || B.NetName == '/Digital core/USB_VBUS_RAW' || B.NetName == 'HOST_3V3' || B.NetName == 'USB_GND_ISO' || B.NetName == 'USB_VBUS_ISO' || B.NetName == 'unconnected-(J101-SBU1-PadA8)' || B.NetName == 'unconnected-(J101-SBU2-PadB8)' || B.NetName == 'unconnected-(U2700-NC-Pad4)'))")
+ (constraint clearance (min 5.0mm)))
+(rule "M3 washer envelope"
+ (condition "A.Type == 'Footprint' && A.Reference != 'H*' && A.intersectsArea('Mounting clearance')")
+ (constraint disallow footprint))
+(rule "M3 pad keepout"
+ (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('Mounting clearance')")
+ (constraint disallow pad))

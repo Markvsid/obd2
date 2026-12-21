@@ -1,6 +1,7 @@
 # Independent Read-Only Audit: Programming, Guard, Flash, and Destinations
 
-> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) before using any values or making changes.
+> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) and [PROGRAM.md](PROGRAM.md) before using any values or making changes.
+> **Current-schematic status:** `U922` `RTN` (pins 8/17) is now separated from `GND`; `R937` uses 4-pad Kelvin `PCSR2512`; `U2003` references `SHUNT_N`; `U2900` provides a system-GND reference for `U1401`; `U920` monitors `VPROG_RAW`; `R941` is `4.7 kΩ`; `R926` is `470 Ω 2 W`; `D920`/`D930` are `SM6T30A`; `R2505`/`R2506` are `15 kΩ / 820 Ω`; `C2500` is `47 nF` (`τ = 470 µs`); and `HOST_OK` clears the latches. **Still open:** `SM6T30A` clamping (`41.5 V @ 14.5 A`, unidirectional `D930` negative conduction to `OBD5`), `Q930` ~6 W hot linear SOA, `BSP315P` drop at 5 V (`≤0.42 V @ 150 mA`), `U920`/`U921` input leakage, `LT3757A` DCM/compensation, `U1401` (20.68 V) vs `U922` (~21.2 V) OVP ordering, `U1403`/`U2510` POR/async release, `R926` enclosure derating, `C2500` vs 1 ms recovery target, and `150 mA` / `300 mA` setpoint tolerances.
 
 **Date:** 2026-12-20  
 **Scope:** Read-only audit of [program.kicad_sch](program.kicad_sch) (125 comps), [guard.kicad_sch](guard.kicad_sch) (22 comps), [flash.kicad_sch](flash.kicad_sch) (45 comps), and [destinations.kicad_sch](destinations.kicad_sch) (26 comps), plus adjacent cross-sheet interfaces (`buses`, `monitor`, `sci`, `enable`, `core`).  

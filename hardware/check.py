@@ -39,7 +39,7 @@ for pin in [4,5]:
 for i,net in enumerate(['INH','TXD','RXD','ERR','STB','EN','WAKE','RTH','RTL','VCC','CANH','CANL','GND','BAT'],1):
     node=root.find(f"nets/net/node[@ref='U535'][@pin='{i}']")
     if node is None or net not in node.get('pinfunction',''):issues.append('TJA1055 pin '+str(i))
-for ref in ['U401','U402','U426','U436','U450']:
+for ref in ['U401','U402','U426','U436']:
     for i,n in enumerate('TXD GND VCC RXD VIO CANL CANH STB'.split(),1):
         node=root.find(f"nets/net/node[@ref='{ref}'][@pin='{i}']")
         if node is None or n not in node.get('pinfunction',''):issues.append(ref+' pin '+str(i))
@@ -51,7 +51,7 @@ for ref,key in [('U1101','SW'),('U1102','FT'),('U425','CAN3'),('U435','CAN4')]:
     for pin,k in [(1,'_TX'),(2,'_RX')]:
         net=pins.get((ref,pin),'')
         if not net.endswith(key+k+('D' if ref in ['U425','U435'] else '')) or len(nets.get(net,[]))<2:issues.append(ref+k)
-for ref in [p.get('ref') for p in parts if p.findtext('value')=='G6K-2F-Y-DC5']:
+for ref in [p.get('ref') for p in parts if p.findtext('value')=='IM03GR']:
     for i,n in enumerate(['COIL+','NC1','COM1','NO1','NO2','COM2','NC2','COIL-'],1):
         node=root.find(f"nets/net/node[@ref='{ref}'][@pin='{i}']")
         if node is None or n not in node.get('pinfunction',''):issues.append(ref+' pin '+str(i))
@@ -69,7 +69,7 @@ for ref,seq in {
     'F801':['OBD16','OBD_TVS'],'F802':['AUX_RAW','AUX_TVS'],
     'R803':['OBD_SNS','VBAT_PROT'],'R815':['AUX_SNS','VBAT_PROT'],
     'R837':['VBAT_PROT','VBAT_SW'],'L801':['SW_5V','+5V'],'L802':['SW_3V3','+3V3'],
-    'R937':['GND15_SENSE','OBD5'],'R929':['VPROG_RAW','VPROG_SHUNT'],
+    'R937':['GND15_SENSE','OBD5','SHUNT_P','SHUNT_N'],'R929':['VPROG_RAW','VPROG_SHUNT'],
     'R901':['PROG_ARM','GND']}.items():
     for pin,net in enumerate(seq,1):expect(ref,pin,net)
 for i,key in enumerate(['OBD','AUX']):
@@ -86,7 +86,31 @@ for ref,seq in [('K901',['VP_B','VP_A','P6_PASS']),('K902',['VP_C','VP_B','P12_P
     for pin,net in enumerate(seq,2):
         if net:expect(ref,pin,net)
 expect('J2000',1,'VP_AUX')
-for ref,pin,data in [('K657',2,'SCI6'),('K657',7,'SCI14'),('K658',7,'PROG11'),('K660',7,'SCI9')]:expect(ref,pin,data)
+for ref,pin,data in [('K652',2,'SCI6'),('K652',7,'SCI14'),('K658',7,'PROG11'),('K660',7,'SCI9')]:expect(ref,pin,data)
+# K650 takes priority over K652 on both poles. Released contacts feed SCI.
+for common,nc,no,obd,line in [(3,2,4,6,'H'),(6,7,5,14,'L')]:
+    expect('K650',common,f'OBD{obd}')
+    expect('K650',nc,f'/Vehicle networks/O{obd}_C1')
+    expect('K652',common,pins['K650',nc])
+    for relay,phy,channel in [('K650','U401',1),('K652','U402',2)]:
+        sig=f'/Vehicle networks/CAN{channel}_{line}'
+        expect(relay,no,sig)
+        expect(phy,7 if line=='H' else 6,sig)
+import json
+routing=json.loads((here/'VCI.kicad_pro').read_text())['net_settings']['netclass_patterns']
+assigned={n.get('name'):n.get('class') for n in root.findall('nets/net') if n.get('class')!='Default'}
+if assigned!={r['pattern']:r['netclass'] for r in routing}:
+    issues.append('Routing class patterns disagree with the KiCad export')
+for cls,count in [('USB90',6),('Ethernet100',28),('CAN_FD',8)]:
+    if list(assigned.values()).count(cls)!=count:issues.append('Check pair coverage for '+cls)
+print('Checked',len(assigned),'routing class assignments')
+for j,line in enumerate([9,14]):
+    gate=f'G_TX{line}B'
+    coil=f'RLY_TX{line}B_N'
+    for ref,seq in [(f'Q{2205+j}',[gate,'GND',coil]),(f'D{2208+j}',['SCI_5V_COIL',coil]),(f'R{2232+j}',[f'EXP_TX{line}_SEL',gate])]:
+        for i,n in enumerate(seq,1):expect(ref,i,n)
+    expect(f'K{2207+j}',8,coil)
+    expect(f'K{2201+2*j}',8,f'RLY_TX{line}_N')
 from itertools import product
 def contact_groups(coils):
     groups=[]
@@ -141,16 +165,26 @@ for first,ps,prefix,keys in [(1650,[66,65,64,63,68,69],'RGM_','TXD0 TXD1 TXD2 TX
 expect('R1698',1,'GND')
 for pin,net in {10:'T1_SEL',11:'MUX_OFF',12:'T1_CS',101:'T1_INT',58:'SCI_INT_N',59:'PWR_INT_N',42:'PROG_INT_N',14:'T1_MDC',15:'T1_MDIO',
                 18:'T1_RST_N',19:'GB_MDC',20:'GB_MDIO',21:'GB_RST_N',22:'GB_INT_N',
-                111:'XL_SCK',112:'XL_MISO',113:'XL_MOSI',141:'MCU_OFF'}.items():expect('U101',pin,net)
-for pin,n in [(26,'TXD'),(27,'RXD'),(28,'STB'),(29,'RST_N'),(32,'INT_N'),(33,'MISO'),(34,'MOSI'),(35,'CS_N'),(36,'SCK')]:
-    expect('U1500',pin,'/CAN XL engine/FPGA_XL_'+n)
-for pin,n in [(1,'XL_TXD'),(4,'XL_RXD'),(8,'XL_STB_SAFE')]:expect('U450',pin,n)
-for p,n in [(1,'XL_STB'),(2,'XL_INHIBIT'),(4,'XL_STB_SAFE')]:expect('U2107',p,n)
-for p,n in [(1,'GB_MDC'),(2,'GB_INT_N'),(3,'GB_RST_N'),(7,'GB_AVDD'),(8,'GB_AVDD'),(9,'GB_CORE'),(11,'GB_AVDD'),(12,'TRD_P'),(13,'TRD_N'),(15,'RGM_RX_CTL'),(21,'GB_CORE'),(22,'GB_IO'),(34,'GB_IO'),(36,'GB_MDIO'),(37,'GND'),(27,'RGM_RX_CLK'),(28,'RGM_TX_CLK'),(29,'RGM_TX_CTL')]:
+                141:'MCU_OFF'}.items():expect('U101',pin,net)
+if any('XL_' in n or 'CANXL' in n for n in nets):issues.append('Retired network still present')
+for u in ['U710','U711']:
+    expect(u,5,'GND')
+    if not pins[u,14].startswith('unconnected-'):issues.append(u+' spare output')
+for u,p,r,bias in [(109,13,108,'+3V3'),(703,7,451,'+3V3'),(700,8,453,'+3V3'),(700,9,762,'GND'),(701,8,724,'GND'),(701,17,732,'GND')]:
+    sig=pins[f'U{u}',p]
+    if nets[sig]!={(f'U{u}',p),(f'R{r}',2 if bias=='+3V3' else 1)}:issues.append(sig+' spare bias')
+    expect(f'R{r}',1 if bias=='+3V3' else 2,bias)
+for p,n in [(1,'GB_MDC'),(2,'GB_INT_N'),(3,'GB_RST_N'),(7,'GB_AVDD'),(8,'GB_AVDD'),(9,'GB_CORE'),(11,'GB_AVDD'),(12,'TRD_P'),(13,'TRD_N'),(15,'PHY_RGM_RX_CTL'),(21,'GB_CORE'),(22,'GB_IO'),(34,'GB_IO'),(36,'GB_MDIO'),(37,'GND'),(27,'PHY_RGM_RX_CLK'),(28,'RGM_TX_CLK'),(29,'RGM_TX_CTL')]:
     expect('U1800',p,n)
 for i in range(4):
     expect('U1800',33-i,'RGM_TXD'+str(i))
-    expect('U1800',26-i,'RGM_RXD'+str(i))
+    expect('U1800',26-i,'PHY_RGM_RXD'+str(i))
+for i,n in enumerate(['RGM_RXD0','RGM_RXD1','RGM_RXD2','RGM_RXD3','RGM_RX_CLK','RGM_RX_CTL']):
+    expect(f'R{1820+i}',1,'PHY_'+n)
+    expect(f'R{1820+i}',2,n)
+expect('R1805',1,'PHY_RGM_RXD2')
+expect('R1806',1,'PHY_RGM_RXD1')
+if root.find("components/comp[@ref='R1719']/property[@name='dnp']") is None:issues.append('REFCLKO load')
 for i,(src,dst) in enumerate([('+3V3','GB_IO'),('+3V3','GB_AVDD'),('GB_1V','GB_CORE')]):
     expect(f'FB{1800+i}',1,src)
     expect(f'FB{1800+i}',2,dst)
@@ -205,7 +239,7 @@ for r,seq in {
     'Q2503':['FLASH_GATE_EN','GND','FLASH_D'],
     'U2204':['SCI_BLOCK','ROUTE_OFF','GND','SCI_INHIBIT','+3V3'],
     'U2203':['SCI_TX_INV','SCI_DRIVE_OK','GND','SCI_DRV_EN','+3V3'],
-    'U2003':['+5V','REF1250','OBD5'],'R1406':['OV_REF','TRIP_REF1'],
+    'U2003':['+5V','REF1250','SHUNT_N'],'R1406':['OV_REF','TRIP_REF1'],
     'D2400':['SVC_TXP','SVC_TXN','GND'],'D2401':['SVC_RXP','SVC_RXN','GND'],
 }.items():
     for p,n in enumerate(seq,1):
@@ -226,7 +260,7 @@ for state in product([False,True],repeat=9):
     if values['FLASH_GATE_EN'] and values['SCI_DRIVE_OK']:issues.append('Driver collision '+str(state))
     if values['SCI_BLOCK']!=(state[2] and not(state[0] and state[1])):issues.append('SCI inhibit '+str(state))
 print('Checked 512 pulse logic input combinations')
-for r in [401,402,426,436,450,*range(650,673),*range(1200,1206)]:expect('K'+str(r),1,'BUS_COILS')
+for r in [401,402,426,436,*range(650,657),*range(658,673),*range(1200,1206)]:expect('K'+str(r),1,'BUS_COILS')
 for r in range(710,714):expect('U'+str(r),10,'BUS_COILS')
 for r in range(1200,1206):expect('D'+str(r),1,'BUS_COILS')
 for r,seq in {
@@ -235,7 +269,6 @@ for r,seq in {
     'U2601':[None,'MCU_OFF','GND','RUN_REQ','+3V3'],
     'U2602':['RUN_REQ','ROUTE_Q','GND','RUN_OK','+3V3'],
     'U2603':[None,'RUN_OK','GND','ROUTE_OFF','+3V3'],
-    'U2604':['ROUTE_OFF','XL_HOST_OFF','GND','XL_INHIBIT','+3V3'],
     'U2605':['DOIP_REQ','RUN_OK','GND','DOIP_EN','+3V3'],
     'U2606':['RUN_REQ','+3V3',None,'GND','ROUTE_Q','HOST_OK','+3V3','+3V3'],
     'Q2600':['RUN_OK','GND','COIL_GATE'],'Q2601':['COIL_GATE','+5V','BUS_COILS']
@@ -262,6 +295,7 @@ with (here/'audit/H600.csv').open() as f:
         if any(int(row[key])!=i for key in ['J1962','43025 cavity','J600']):issues.append('Harness mismatch')
         expect('J600',i,row['Net'])
 for ref,seq in {
+ 'D801':['OBD_TVS','GND'],'D802':['AUX_TVS','GND'],
  'D2800':['OBD_TVS','OBD_FUSED','OBD_TVS'],'D2801':['AUX_TVS','AUX_FUSED','AUX_TVS'],
  'D2802':['OBD_FUSED','GND'],'D2803':['AUX_FUSED','GND'],
  'U2800':['GND','VBAT_SW','VBAT_SW','LEG_RON','LEG_FB','LEG_PG','LEG_BST','LEG_SW','GND'],
@@ -273,6 +307,8 @@ for ref,seq in {
  'U2209':['SCI_RX_RAW','SCI_RX_REF','SCI_RX_DIV','GND','SCI_LIMIT','SCI_SENSE','SCI_OC_N','+3V3'],
  'R2508':['SCI_SENSE','GND'],'R2509':['+3V3','SCI_LIMIT'],'R2510':['SCI_LIMIT','GND'],
  'R2511':['+3V3','SCI_OC_N'],'Q2200':['SCI_DRV_G','SCI_SENSE','SCI_TX_DRAIN'],
+ 'FL1600':['/T1 switch/MID_T1P','/T1 switch/MID_T1N','/T1 switch/T1N_CONN','/T1 switch/T1P_CONN'],
+ 'D1601':['GND','/T1 switch/SW_LED1_A'],
  'U1601':['/T1 switch/SW_1V1_EN','GND',None,'+3V3','/T1 switch/SW_1V1_FB'],
  'U1801':['GND','+5V','+5V','GND','GB_FB','GB_1V','GB_SW'],
  'U911':['DAC_VOUT','GND','+3V3','I2C_SDA','I2C_SCL','GND'],
@@ -285,12 +321,13 @@ for ref,seq in {
  'U2907':['PWM_LIMIT','GND','PWM_SENSE','PWM_OC_N','+3V3'],
  'U2908':['HOST_OK','PWM_OC_N','GND','PWM_CLR_N','+3V3'],
  'U2909':['RUN_OK','+3V3',None,'GND','PWM_OK','PWM_CLR_N','+3V3','+3V3'],
- 'L1800':['AC_P','MDI_P','MDI_N','AC_N'],
+ 'L1800':['AC_P','AC_N','MDI_N','MDI_P'],
  'U922':['VPROG_SHUNT','VPROG_SHUNT','EFUSE_UVLO',None,'EFUSE_OVP','EFUSE_MODE','VPROG_HW_EN','EFUSE_RTN','GND','EFUSE_IMON','EFUSE_ILIM','EFUSE_DVDT',None,'STAT_EFUSE_FLT_N','VPROG','VPROG','EFUSE_RTN']
 }.items():
     for p,n in enumerate(seq,1):
         if n:expect(ref,p,n)
 for r,p in [(500,7),(501,7),(515,7),(525,5),(535,14),(555,8),(556,1)]:expect('U'+str(r),p,'LEG_12V')
+for ref,num,n in [('U921',9,'SHUNT_N'),('U921',10,'SHUNT_P'),('R940',1,'SHUNT_P'),('R939',2,'SHUNT_N')]:expect(ref,num,n)
 for r in [505,506,517]:expect('D'+str(r),1,'LEG_12V')
 print('Checked 288 MCU pins,',len(irq),'interrupt assignments and 16 harness positions')
 for ref,p,n in [('U920',8,'VPROG_RAW'),('U2900',2,'OV_REF'),('K663',5,'PIN10_PWM'),('K2900',3,'PIN10_PWM'),('K2900',4,'PWM_NEG'),('R1901',2,'+3V3'),('R1691',1,'GND')]:
@@ -331,22 +368,23 @@ if issues or any(l.startswith('[') for l in erc.splitlines()):raise SystemExit(1
 # Optional design-review ledger. Retain the exact pin-to-net map for every part.
 import sys,csv
 if '--inventory' in sys.argv:
-    ti='tps62160 tlv62569 sn74cbtlv3257 sn74lvc1g04 sn74lvc1g08 sn74lvc1g07 sn74lvc1g14 sn74lvc1g17 sn74lvc1g32 sn74lvc1g74 sn74lvc1g3157 tca9535 ina226 ina238 ads1115 opa2333 lm393 tlv1701 tps2660 tcan6062-q1 tcan1462-q1 dp83tg720s-q1 esd2canfd36-q1 tlv9022 lm5164-q1 lm76005 tps62132 tps7a20 ref33'.split()
-    sources={k.split('-')[0]:'https://www.ti.com/lit/ds/symlink/'+k+'.pdf' for k in ti}
-    sources.update({'60.4r 1% te 2176529-8':'https://www.te.com/en/product-2176529-8.html','stm32':'https://www.st.com/resource/en/datasheet/stm32h743zi.pdf',
-                    'bsp315p':'https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsp315p-ds-en.pdf',
-                    'lan9374':'SWITCH.md','lan8742':'ETH_AUDIT.md','adum3165':'REVIEW.md',
-                    'lt3757':'PROGRAM.md','ltc4364':'POWER.md','dlw32mh':'AUDIT.md',
-                    'stps20170':'https://www.st.com/resource/en/datasheet/stps20170c.pdf'})
+    sources={}
+    for file in ('Active.csv','Passives.csv'):
+        with (here/'audit'/file).open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                sources[(row['Value'],row['Footprint'])]=row['Source']
     with (here/'audit/Components.csv').open('w',newline='') as stream:
         out=csv.writer(stream,lineterminator='\n')
-        out.writerow(['Reference','Sheet','Value','Footprint','DNP','Pad number check','Review reference','Outstanding','Pin assignments'])
+        out.writerow(['Reference','Sheet','Value','Footprint','Manufacturer','MPN','DNP','Pad number check','Review reference','Outstanding','Pin assignments'])
         for c in parts:
             ref=c.get('ref')
             value=c.findtext('value')
             sheet=c.find('sheetpath').get('names')
-            source=next((v for k,v in sources.items() if value.lower().startswith(k)),'')
-            task={'U':'Pin function, limits, startup, timing and thermal','R':'MPN, tolerance, continuous and pulse rating','C':'MPN, DC bias, ESR, temperature and voltage','K':'Coil pickup, release and contact ratings','D':'Polarity, leakage, surge and clamping','Q':'Gate drive, SOA and dissipation','L':'Winding, saturation, loss and footprint'}.get(ref[0],'MPN, dimensions, ratings and mating')
+            fp=c.findtext('footprint','')
+            source=sources.get((value,fp),'')
+            mfr=c.findtext("fields/field[@name='Manufacturer']",'')
+            mpn=c.findtext("fields/field[@name='MPN']",'')
+            task={'U':'Pin function, limits, startup, timing and thermal','R':'Tolerance, continuous and pulse rating','C':'DC bias, ESR, temperature and voltage','K':'Coil pickup, release and contact ratings','D':'Polarity, leakage, surge and clamping','Q':'Gate drive, SOA and dissipation','L':'Winding, saturation, loss and footprint'}.get(ref[0],'Dimensions, ratings and mating')
             mapping=' | '.join(f'{p}={net}' for (r,p),net in pins.items() if r==ref)
-            out.writerow([ref,sheet,value,c.findtext('footprint'),int(c.find("property[@name='dnp']") is not None),
+            out.writerow([ref,sheet,value,fp,mfr,mpn,int(c.find("property[@name='dnp']") is not None),
                           'Off board' if sheet=='/Optional cable/' else 'Pass with documented exceptions' if ref in ('T101','D2207') else 'Pass',source,task,mapping])

@@ -6,7 +6,6 @@
 **Status:** Engineering draft — hold fabrication, vehicle connection, and ECU programming pending full system validation (`Universal_OBDII_USB_VCI_Hardware_Requirements_v3.md` §22).
 **KiCad CLI:** `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` 10.0.4.
 
-> Other sheets (`core.kicad_sch`, `power.kicad_sch`, `mutex.kicad_sch`, `program.kicad_sch`, `sci.kicad_sch`, `flash.kicad_sch`, `enable.kicad_sch`, `controllers.kicad_sch`, `xl.kicad_sch`, `doip.kicad_sch`, `VCI.*`), `buses.kicad_sym`, and project tables were **not** modified. All **103** original global net labels are preserved verbatim.
 
 ---
 
@@ -15,7 +14,6 @@
 | Ref(s) | Part | Package / Footprint | Verified Pinout & Key Finding | Source |
 |---|---|---|---|---|
 | `U401, U402, U426, U436` | `TCAN1462V-Q1` | `SOIC-8_3.9x4.9mm_P1.27mm` | **PASS.** 1=TXD, 2=GND, 3=VCC(+5V), 4=RXD, 5=VIO(+3V3), 6=CANL, 7=CANH, 8=STB (pulled up to +3V3 = standby default). ±58 V bus fault rating. Split-term caps `C404, C408, C432, C442` updated to `4.7nF/100V`. | [TI TCAN1462V-Q1](https://www.ti.com/lit/ds/symlink/tcan1462v-q1.pdf) |
-| `U450` | `TCAN6062V-Q1` | `SOIC-8_3.9x4.9mm_P1.27mm` | **PASS (pinout).** 1=TXD, 2=GND, 3=VCC(+5V), 4=RXD, 5=VIO(+3V3), 6=CANL, 7=CANH, 8=STB (`XL_STB_SAFE`). Note: `FAST` mode requires PWM TXD encoding from FPGA (`xl.kicad_sch`). Split-term cap `C455` updated to `4.7nF/100V`. | [TI TCAN6062V-Q1](https://www.ti.com/lit/ds/symlink/tcan6062v-q1.pdf) |
 | `U425, U435` | `MCP2518FD-xQBB` | `DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm` | **PASS.** Cross-checked against DS20006027 and KiCad 10 stock `MCP2518FD-xQBB`: 1=TXCAN, 2=RXCAN, 3=CLKO/SOF, 4=~INT, 5=OSC2, 6=OSC1, 7=VSS, 8=~INT1/GPIO1, 9=~INT0/XSTBY, 10=SCK, 11=SDI, 12=SDO, 13=~CS, 14=VDD(+3V3), 15=EP_VSS(GND). 40 MHz XTAL `Y425`/`Y435` with 18 pF caps (`C_L ≈ 12 pF` w/ ~3 pF stray). | [Microchip MCP2518FD DS20006027](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2518FD-Data-Sheet-DS20006027A.pdf) |
 | `U500, U501` | `L9637D` | `SOIC-8_3.9x4.9mm_P1.27mm` | **PASS (pinout).** 1=RX, 2=LO, 3=VCC(+3V3), 4=TX, 5=GND, 6=K, 7=VS(`VBAT_PROT`), 8=LI. VCC operating range 3–7 V, VS 4.5–36 V (abs max 40 V). Internal pull-ups on RX/TX/LO tie to VCC. Pull-up switch/diode/resistor upgraded (see §2). | [ST L9637D](https://www.st.com/resource/en/datasheet/l9637.pdf) |
 | `U515` | `TJA1021T` | `SOIC-8_3.9x4.9mm_P1.27mm` | **PASS.** Cross-checked against NXP datasheet and KiCad 10 stock `TJA1021xT`: 1=RXD(OD, pulled to +3V3), 2=~SLP(pulled low = sleep), 3=~WAKE(pulled to `VBAT_PROT`), 4=TXD, 5=GND, 6=LIN(`C517`=220 pF), 7=VBAT(`VBAT_PROT`, abs max 40 V), 8=INH. Master pull-up switch/diode/resistor upgraded (see §2). | [NXP TJA1021](https://www.nxp.com/docs/en/data-sheet/TJA1021.pdf) |
@@ -65,23 +63,16 @@
 2. **`VBAT_PROT` clamping vs IC abs max (`U556`, `U555`, legacy transceivers):** `MC78M08CDT` (35 V abs max, 2 V dropout → VPW sags below 10 V battery), `LM393DR` (36 V abs max), and `L9637D`/`TJA1021T`/`NCV7356`/`TJA1055T/3` (40 V abs max) rely on `power.kicad_sch` clamping `VBAT_PROT < 35 V` under ISO 7637-2 / 24 V load dump. Additionally, `SMBJ33CA` bus TVS clamps up to `53.3 V` at full 11.3 A pulse (above 40 V silicon limits) and adds junction capacitance (~hundreds of pF at 0 V) that must be checked against ISO 9141-2/14230-4/SAE J2411 waveform rise times.
 3. **Continuous short-to-battery on `J1850_BUSN`:** `R570` (`47R 1W`) limits peak fault current but would dissipate `~12 W` under a *sustained* 24 V short-to-battery. True indefinite short survival requires electronic current limiting / PPTC or a dedicated automotive J1850 transceiver IC.
 4. **Combined `OBD2`/`OBD10` relay (`K663`):** `K663` closes both `J1850_BUSP` (Pin 2) and `J1850_BUSN` (Pin 10) together, leaving `R571` (`4.7k` to `+5 V`) connected to Pin 10 even during single-wire VPW sessions. Consider gating `R571` with `PWM_EN` or splitting Pin 10 control in a future revision.
-5. **CAN split-termination resistor fault power:** `R402/R403`, `R405/R406`, `R429/R430`, `R439/R440`, `R454/R455` (`60.4 Ω`, `R_0805`) will overheat under a sustained short across a terminated bus to 12 V/24 V (`(14 V)²/120 Ω ≈ 1.6 W`, `(24 V)²/120 Ω ≈ 4.8 W`).
-6. **CAN FD (8 Mbps) & CAN XL (20 Mbps) relay parasitics:** Routing through `G6K-2F-Y-DC5` relay matrices and `K401–K450` termination stubs requires TDR/S-parameter and eye-diagram validation (Requirements §4 & §7).
+5. **CAN split-termination resistor fault power:** `R402/R403`, `R405/R406`, `R429/R430`, `R439/R440` were `60.4 Ω`, `R_0805` in that revision; current schematic uses [TE 2176529-8](https://www.te.com/en/product-2176529-8.html) (`3504G3A60R4FTDF`), where each half dissipates `2.38 W` at 24 V and `5.36 W` at 36 V and still requires copper/derating verification.
+6. **CAN FD (8 Mbps) relay parasitics:** Routing through `G6K-2F-Y-DC5` relay matrices and termination stubs (`K401`, `K402`, `K426`, `K436`) requires TDR/S-parameter and eye-diagram validation (Requirements §4 & §7).
 7. **Unrouted expander interrupts & spare signals:** `U700–U703` `~INT` pins are pulled up locally (`/U70x_INT_N`) and not wired to the MCU; `U703.P05` (`/PGND_ACTIVE_N`) is unused/pulled up locally.
-8. **I²C pull-up parallel loading:** `R790`/`R791` (`4.7 kΩ`) sit on this sheet; verify combined pull-up resistance and total bus capacitance across all sheets at 400 kHz.
+8. **I²C pull-up parallel loading:** `R790`/`R791` (`4.7 kΩ`) are now **DNP** in the current schematic; `R112`/`R113` (`1.5 kΩ`) remain fitted (see [AUDIT.md](AUDIT.md)).
 9. **`OBD4`/`OBD5` grounding links (`R604`, `R605`):** Both `0R 10A` links tie chassis ground (Pin 4) and signal ground (Pin 5) solidly to PCB `GND`; confirm OEM ground-loop policy before production.
 10. **`L9637D` at `VCC = +3V3`:** Within the 3–7 V datasheet operating range, but most parametric tables are specified at 5 V; validate `V_OH`/`V_OL`/edge rates over −40..+85 °C.
 11. **`buses.kicad_sym` sync:** `buses.kicad_sym` was intentionally left untouched per task scope. New symbols (`buses:TBD62083AFG`, `buses:D_Zener`) live inside `buses.kicad_sch`'s embedded `lib_symbols`; the parent should sync `buses.kicad_sym` if library reuse is desired.
-12. **Off-board harness & BOM orderables:** Confirm `J600` (`Molex 43045-1600`) to `J1962` cable mapping, automotive temp-grade/AEC-Q orderable MPNs (especially `DMP3099L`/`DMN6075S`/`BZT52C12`/`TBD62083AFG`/`TCAN6062V-Q1` availability), and physical `R_2512` 2 W pulse ratings (`R502`, `R507`).
+12. **Off-board harness & BOM orderables:** Confirm `J600` (`Molex 43045-1600`) to `J1962` cable mapping, automotive temp-grade/AEC-Q orderable MPNs (especially `DMP3099L`/`DMN6075S`/`BZT52C12`/`TBD62083AFG`), and physical `R_2512` 2 W pulse ratings (`R502`, `R507`).
 13. **Cross-coupling between `U555` comparators:** Because `IN1+` and `IN2+` share `/J1850_BP_DIV` through `4.7k` resistors, the `680k` feedback from one comparator shifts `/J1850_BP_DIV` by up to `~0.11 V`; acceptable because VPW and PWM modes are mutually exclusive.
 
 ---
 
-## 4. Verification Results
-
-- **Standalone `buses.kicad_sch` netlist export (`kicad-cli sch export netlist`):** Pass — **271 components, 340 nets** (was 264 components, 338 nets; +`D505, D506, D517, R575–R578`, +`/J1850_IN1P`, `/J1850_IN2P`).
-- **Global label diff vs `HEAD`:** **0 removed, 0 added** (all **103** global labels preserved verbatim).
-- **Footprint / pad / ref check (all 271 components):** Pass — 0 duplicate references, 0 missing footprints, 0 pin/pad mismatches (only `J451` mechanical pad `MP`, allowlisted in `check.py`).
-- **Standalone ERC (`kicad-cli sch erc`):** No new electrical violations (`isolated_pin_label: 45`, `pin_not_driven: 26`, `power_pin_not_driven: 4` — identical to baseline, caused by cross-sheet global labels; `lib_symbol_issues: 271` and `footprint_link_issues: 271` occur in sandboxed `kicad-cli` due to inaccessible user KiCad preferences dir).
-- **PDF render (`kicad-cli sch export pdf`):** Pass.
-- **Note on `python3 hardware/check.py`:** On the current shared working tree (concurrent edits outside our scope), `check.py` passed all `buses.kicad_sch` checks (1290 parts, 1278 nets, 8192 programming/pin-15 states, 128 SCI TX states) before failing on an unrelated `KeyError: 'SCI_ARMED'` in `flash.kicad_sch` logic validation.
+For current integrated checks, see the [audit](AUDIT.md) and [component ledger](audit/Components.csv).

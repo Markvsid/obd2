@@ -1,5 +1,7 @@
 # Universal Vehicle Communication Interface (VCI)
 
+Start with the [JLCPCB placement brief](hardware/JLCPCB.md) and [board](hardware/VCI.kicad_pcb). Open the [KiCad project](hardware/VCI.kicad_pro), [schematic PDF](hardware/VCI.pdf), [review](hardware/REVIEW.md) or [layout handoff](hardware/LAYOUT.md). Fabrication and vehicle testing remain on hold.
+
 ## Project Overview
 
 The Universal Vehicle Communication Interface (VCI) is a hardware-first project intended to give a connected laptop the greatest practical degree of communication access to vehicle electronic systems across manufacturers, model years, and vehicle architectures.
@@ -84,7 +86,6 @@ Accessible vehicle networks and ECUs
 |---|---|
 | MCU | STM32H7-based starting architecture with external controllers or bridges where required |
 | Classical CAN and CAN FD | Four independent channels; configurable timing, filtering, standby, listen-only operation, and termination |
-| CAN XL | Additional independent channel with a CAN XL-capable controller and transceiver |
 | Automotive Ethernet | 100BASE-TX for DoIP, 100BASE-T1, and 1000BASE-T1 with compatible PHYs and data paths |
 | Legacy interfaces | K-Line, L-Line, J1850 VPW/PWM, SAE J2610 SCI, single-wire CAN, fault-tolerant CAN, and LIN |
 | Vehicle connector | J1962 OBD-II, configurable signal routing, and additional documented service connectors where needed |

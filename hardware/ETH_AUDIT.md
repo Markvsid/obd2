@@ -1,6 +1,7 @@
 # Ethernet Hardware Datasheet Audit (`LAN9374`, `DP83TG720S-Q1`, `LAN8742Ai`)
 
-> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) before using any values or making changes.
+> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) and [SWITCH.md](SWITCH.md) before using any values or making changes.
+> For the revised TDK choke, damping resistors and DNP options see [layout](LAYOUT.md) and [straps](Straps.md).
 
 **Audit mode:** Read-only schematic review against `/tmp/vci.xml` and manufacturer documentation. No schematic files or `VCI.*` files were modified.  
 **Timeboxed scope:**

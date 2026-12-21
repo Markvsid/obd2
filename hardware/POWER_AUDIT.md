@@ -1,6 +1,6 @@
 # Power Subsystem Electrical & Datasheet Audit (`power.kicad_sch`)
 
-> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) before using any values or making changes.
+> Gemini review of an earlier revision. Some recommendations were superseded. See [current dispositions](AUDIT.md) and [POWER.md](POWER.md) before using any values or making changes.
 
 **Status:** Engineering draft — schematic audited and targeted faults fixed on `hardware/power.kicad_sch` only. **Hold fabrication, vehicle connection, and ECU programming** pending resolution of open compliance and thermal items listed in §7.
 
@@ -138,8 +138,8 @@
 - **Shunts (`R803`, `R815`, `R837` = 10 mΩ, 1 W, 1%, 2512):** `0.01 W @ 1 A`, `0.09 W @ 3 A`, **`0.25 W @ 5 A`** (25% of rating), `0.562 W @ 7.5 A`.
 - **Fuse (`F801`, `F802`, `10.85 mΩ` typ):** `54.2 mV` / **`0.271 W @ 5 A`**.
 - **Status LEDs (`V_F ≈ 2.0 V` green):** `D804` (`R833 = 1.5 kΩ`, +5 V) = **2.01 mA** (`P_R = 6.1 mW`); `D805` (`R836 = 1.0 kΩ`, +3.3 V) = **1.30 mA** (`P_R = 1.7 mW`).
-- **Relay Coil Budget:** 53× `G6K-2F-Y-DC5` = **1.12 A @ 5 V (5.6 W)** if all energized simultaneously (upper bound; actual active count is lower due to mutual exclusion).
-- **Cross-sheet I²C Pull-Ups (observation only — other sheets untouched):** `R112/R113` (`1.5 kΩ`, `core.kicad_sch`) `||` `R790/R791` (`4.7 kΩ`, `buses.kicad_sch`) = **`1.137 kΩ`**, giving `I_sink =` **`2.90 mA @ 3.3 V`** (97% of 3.0 mA Fast-Mode spec).
+- See the [52-coil calculation](POWER.md).
+- **Cross-sheet I²C Pull-Ups (updated):** `R790`/`R791` (`4.7 kΩ`) are now **DNP**; only `R112`/`R113` (`1.5 kΩ`, `core.kicad_sch`) remain fitted (`1.93 mA` @ 3.3 V / 0.4 V `V_OL`). The earlier parallel figure (`1.137 kΩ`, `2.90 mA`) is superseded.
 
 ---
 
@@ -176,9 +176,9 @@
 
 1. **CRITICAL — ISO 7637-2 Pulse 1 Negative Clamp vs. `LTC4364` Abs Max:** Bidirectional `SM8S36CA` clamps negative high-energy transients (e.g., Pulse 1, −100 V to −600 V) at **`−58.1 V`**, which forward-biases `Q801`/`Q803` body diodes and pulls `OBD_MID`/`AUX_MID` (`U801.SOURCE`/`U802.SOURCE`) to **`~−57.4 V`**, exceeding the `LTC4364` **`−40 V` absolute maximum rating** by ~17–18 V. *Options for rev B:* (a) switch to unidirectional `SM8S36A` (trades non-destructive reverse-battery blocking — blows fuse on sustained reverse polarity), (b) add a low-drop 100 V series Schottky/ideal-diode stage before the TVS, or (c) add a dedicated negative-surge clamp rated below −40 V with series impedance. Bench qualification required.
 2. **HIGH — `BUK7Y12-100E` Linear-Mode SOA:** `BUK7Y12-100E` is a high-density TrenchMOS switching FET (subject to hot-spotting / current filamentation in linear mode at elevated `V_DS` and `T_mb = 85 °C`). Under `OV @ 58.1 V → 36.25 V`, `t_OV = 9.94 ms` at `P = 109.2 W`; under `OC @ 24 V → 5 V`, `t_OC = 1.87 ms` at `P = 95 W`. Qualify with actual load-dump waveforms and starting `T_mb = 85 °C`, or substitute a linear-mode-rated MOSFET (e.g., Nexperia NextPower Live / SOA-characterized device) and/or reduce `C803`/`C806`.
-3. **HIGH — Full-Load Thermal Derating at `+85 °C`:** Both `LM76005` (`5 A` → `143 °C`) and `TPS62132` (`3 A` → `146 °C`) exceed `T_J(max) = 125 °C` at JEDEC `R_θJA`. Measure actual system power across both STM32H743s, Cmod A7 FPGA, T1 switch, PHYs, USB, and active relays; confirm thermal vias/copper area or add derating/enclosure airflow.
+3. **HIGH — Full-Load Thermal Derating at `+85 °C`:** Both `LM76005` (`5 A` → `143 °C`) and `TPS62132` (`3 A` → `146 °C`) exceed `T_J(max) = 125 °C` at JEDEC `R_θJA`. Measure actual system power across both STM32H743s, T1 switch, PHYs, USB, and active relays; confirm thermal vias/copper area or add derating/enclosure airflow.
 4. **MEDIUM — Auxiliary Fault Fallback:** `Q805` inhibits `OBD_SHDN_N` whenever `AUX_FUSED ≥ ~6.3 V`, even if `U802` has tripped into OC/OV retry or fault shutdown. Test weak, bouncing, and faulted auxiliary supplies on the bench.
 5. **MEDIUM — Capacitor DC Bias Derating:** `C816`/`C817` (`47 µF 10 V` 1210 on `+5V`) and `C822`/`C823` (`22 µF 10 V` 0805 on `+3V3`) lose significant capacitance at 50–66% DC bias. Verify effective capacitance with chosen MPN DC-bias curves (or upgrade to 16 V dielectric).
-6. **MEDIUM — Cross-Sheet I²C Pull-Up Strength:** Effective parallel pull-up across `core.kicad_sch` (`1.5 kΩ`) and `buses.kicad_sch` (`4.7 kΩ`) is **`1.137 kΩ`** (`2.90 mA @ 3.3 V`). Confirm `V_OL` across all I²C targets (`TCA9535`, `INA238`, `MCP9808`, `ADS1115`) and depopulate one pair if needed during parent integration.
+6. **MEDIUM — Cross-Sheet I²C Pull-Up Strength:** *Superseded:* `R790`/`R791` are now **DNP**; `R112`/`R113` (`1.5 kΩ`) alone give `1.93 mA` @ 3.3 V / 0.4 V `V_OL` and ~508 ns rise time at 400 pF (start at 100 kHz).
 7. **MEDIUM — Unqualified Provisional Footprints & Standards:** `VCI:DO-218AB` land pattern must be verified against the exact chosen `SM8S36CA` vendor (Vishay vs. Littelfuse). Fuse holder retention/temperature rise, `LM76005` / `TPS62132` inductor saturation over −40 to +85 °C, standby leakage current (`J2600` open/closed, dividers, unpowered pins), and full ISO 7637-2 / ISO 16750-2 / ISO 10605 / CISPR 25 compliance remain open. No blanket 24 V approval applies.
 8. **LOW — Kelvin Sensing & PCB Layout:** Route `U806–U808` (`Vin+`/`Vin-`) and `U801–U802` (`SENSE`/`OUT`) as Kelvin differential pairs directly to the `R803`/`R815`/`R837` 2512 pads. Keep `U803`/`U804` input-cap → PVIN → PGND switching loops minimal with stitched thermal vias under exposed pads.

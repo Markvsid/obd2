@@ -4,7 +4,7 @@
 
 **Design status:** Preliminary engineering architecture, subject to detailed design, compatibility testing, and applicable standards compliance.
 
-**Revision 2:** Adds CAN XL, 100BASE-T1/1000BASE-T1 automotive Ethernet as required capabilities, and an independent auxiliary power input. All previously specified capabilities are retained.
+**Revision 2:** Adds 100BASE-T1/1000BASE-T1 automotive Ethernet as required capabilities, and an independent auxiliary power input. All previously specified capabilities are retained.
 
 **Revision 3:** Adds a protected, software-controlled programmable grounding circuit for applicable SAE J2534-1 programming procedures, with corresponding BOM and validation requirements.
 
@@ -30,7 +30,6 @@
 | Native CAN controllers | Two FDCAN controllers |
 | USB | USB 2.0 High-Speed controller |
 | Ethernet | 10/100 Mbps Ethernet MAC; external Gigabit-compatible MAC/controller or bridge required for 1000BASE-T1 |
-| CAN XL | External CAN XL-compatible controller; STM32H743 FDCAN does not implement CAN XL |
 | Serial interfaces | Multiple UART/USART and SPI peripherals |
 | Analog peripherals | ADC for voltage monitoring |
 | Timers | Hardware timers for pulse-width protocols |
@@ -52,7 +51,6 @@ Required protocol and physical-layer support:
 
 - Classical CAN 2.0A and 2.0B.
 - CAN FD.
-- CAN XL.
 - 100BASE-T1 and 1000BASE-T1 automotive Ethernet (single-pair Ethernet).
 - ISO 15765-2 (ISO-TP).
 - ISO 15765-4.
@@ -96,20 +94,6 @@ Higher-level protocols will be implemented in firmware and host software.
 - SPI communication with STM32.
 - Dedicated reference clock.
 - Individual interrupt and chip-select signals.
-
-### CAN XL extension
-
-- At least one independent CAN XL channel in addition to the four previously specified CAN/CAN FD channels (provisional channel-count target).
-- External CAN XL-compatible protocol controller (dedicated IC, FPGA IP, or a separate MCU with native CAN XL support).
-- CAN SIC XL transceiver supporting the CAN XL high-speed data-phase mode.
-- Support for CAN XL payloads up to 2,048 bytes and a target data-phase rate up to 20 Mbps, subject to controller, PHY and system validation.
-- Support Classical CAN/CAN FD interoperability modes where provided by the selected CAN XL controller and PHY.
-- Support the relevant transceiver mode-switching interface, clocking, bit timing, interrupts, error reporting and buffering.
-- Dedicated low-capacitance protection, suitable termination, and high-bandwidth routing; validate added switching parasitics at the intended data rate.
-- Default non-driving and listen-only operation where available.
-- Validate the controller-host interface bandwidth and simultaneous operation with all existing CAN/CAN FD channels.
-- Include CAN XL-capable connector routing or an expansion/service connector for networks not exposed at the OBD-II port.
-- Final controller and transceiver part numbers remain TBD pending availability, clocking, interface, qualification and signal-integrity review.
 
 ## 5. Legacy Vehicle Interfaces
 
@@ -196,7 +180,7 @@ Higher-level protocols will be implemented in firmware and host software.
 - High-impedance disconnected states.
 - Hardware interlocks to prevent conflicting connections.
 - Default non-driving states during startup and reset.
-- Dedicated low-capacitance routing for CAN FD and CAN XL, with validated insertion loss and parasitics.
+- Dedicated low-capacitance routing for CAN FD, with validated insertion loss and parasitics.
 - Dedicated controlled-impedance routing for Ethernet.
 - Protection against incorrect pin configuration.
 - Support for routing programmable ECU programming voltages.
@@ -467,7 +451,7 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 - SAE J1962 male connector.
 - USB-C female connector.
 - Independent auxiliary DC power connector.
-- Automotive single-pair Ethernet and CAN XL accessory/service connectors where these interfaces are not exposed by J1962.
+- Automotive single-pair Ethernet accessory/service connectors where these interfaces are not exposed by J1962.
 - Nonconductive protective enclosure.
 - Mechanical strain relief.
 - Secure PCB mounting.
@@ -481,8 +465,6 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 | STM32H743ZIT6 microcontroller | 1 |
 | TCAN1462V-Q1 CAN FD transceiver | 4 |
 | MCP2518FD external CAN FD controller | 2 |
-| CAN XL-compatible controller or FPGA-based implementation | 1 (TBD) |
-| CAN SIC XL transceiver | 1 (TBD) |
 | L9637 K-Line transceiver | 1–2 |
 | NCV7356 single-wire CAN transceiver | 1 |
 | TJA1055T/3 fault-tolerant CAN transceiver | 1 |
@@ -530,8 +512,7 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 | SAE J2610 | SCI vehicle communication |
 | SAE J2411 | Single-wire CAN |
 | ISO 11898-1 | CAN data-link layer |
-| ISO 11898-2 | High-speed CAN physical layer, including applicable CAN XL PHY requirements |
-| CiA 610 series | Applicable CAN XL interface and CAN SIC XL specifications |
+| ISO 11898-2 | High-speed CAN physical layer |
 | ISO 11898-3 | Low-speed fault-tolerant CAN |
 | ISO 15765-2 | CAN transport protocol |
 | ISO 15765-4 | CAN-based emissions diagnostics |
@@ -567,7 +548,6 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 ### Stage 2: Advanced vehicle interface
 
 - [ ] Four CAN FD channels.
-- [ ] Independent CAN XL channel.
 - [ ] 100BASE-TX DoIP Ethernet.
 - [ ] 100BASE-T1 and 1000BASE-T1 automotive Ethernet interfaces.
 - [ ] Programmable OBD pin routing.
@@ -594,7 +574,6 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 - [ ] Verify simultaneous communication channel operation.
 - [ ] Verify USB throughput under maximum bus utilization.
 - [ ] Verify CAN FD operation at supported data rates.
-- [ ] Verify CAN XL protocol operation, 2,048-byte payload handling, transceiver mode switching, supported data rates and simultaneous channel throughput.
 - [ ] Verify legacy protocol voltage and timing compliance.
 - [ ] Verify DoIP Ethernet signal integrity.
 - [ ] Verify 100BASE-T1 and 1000BASE-T1 link establishment, signal integrity, PHY configuration and end-to-end throughput within the host-interface limitations.
@@ -620,7 +599,7 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 - Hardware support does not guarantee access to every vehicle ECU.
 - Manufacturer-specific diagnostic protocols must be implemented in firmware or host software.
 - OEM authentication and security gateway requirements must be satisfied.
-- Some vehicle networks are inaccessible through the standard OBD-II connector, including many internal CAN XL and automotive single-pair Ethernet networks.
+- Some vehicle networks are inaccessible through the standard OBD-II connector, including many internal automotive single-pair Ethernet networks.
 - Full-rate Gigabit Ethernet forwarding is not achievable through the baseline USB 2.0 HS interface; the external controller and host data path must be dimensioned for the actual diagnostic throughput required.
 - Some manufacturers require proprietary connectors or adapters.
 - Heavy-duty vehicles may require additional connector types.
@@ -629,8 +608,6 @@ Include ADC input protection and reference circuitry where necessary. Oscillosco
 
 ## 24. Reference Documents for Revisions 2–3
 
-- [CAN XL — CAN in Automation](https://www.can-cia.org/canxl/).
-- [CAN XL technical concepts and PHY options — CAN in Automation](https://www.can-cia.org/can-knowledge/can-xl/).
 - [STM32H743/H753 peripheral overview and Ethernet MAC — ST AN4936](https://www.st.com/resource/en/application_note/an4936-migration-of-microcontroller-applications-from-stm32f7-series-to-stm32h743753-line-microelectronics.pdf).
 - [100BASE-T1 PHY example — Microchip LAN8781](https://www.microchip.com/en-us/product/lan8781).
 - [1000BASE-T1 PHY example — Microchip LAN8870](https://www.microchip.com/en-us/product/lan8870).
